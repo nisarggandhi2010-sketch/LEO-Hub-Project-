@@ -1,0 +1,9633 @@
+<!DOCTYPE html>
+
+
+
+<html lang="en">
+
+
+
+<head>
+
+
+
+    <meta charset="UTF-8">
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+    <title>LEO Hub's Space Ecosystem - Complete Presentation</title>
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
+
+    <style>
+
+
+
+         * {
+
+
+
+             margin: 0;
+
+
+
+             padding: 0;
+
+
+
+             box-sizing: border-box;
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Loading Screen Styles */
+
+
+
+         .loading-screen {
+
+
+
+             position: fixed;
+
+
+
+             top: 0;
+
+
+
+             left: 0;
+
+
+
+             width: 100%;
+
+
+
+             height: 100%;
+
+
+
+             background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+
+
+
+             z-index: 10000;
+
+
+
+             display: flex;
+
+
+
+             align-items: center;
+
+
+
+             justify-content: center;
+
+
+
+             overflow: hidden;
+
+
+
+             transition: opacity 1s ease-out, visibility 1s ease-out;
+
+
+
+         }
+
+
+
+
+
+
+
+         .loading-screen.hidden {
+
+
+
+             opacity: 0;
+
+
+
+             visibility: hidden;
+
+
+
+         }
+
+
+
+
+
+
+
+         .loading-container {
+
+
+
+             position: relative;
+
+
+
+             width: 100%;
+
+
+
+             height: 100%;
+
+
+
+             display: flex;
+
+
+
+             align-items: center;
+
+
+
+             justify-content: center;
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Animated Stars Background */
+
+
+
+         .stars-background {
+
+
+
+             position: absolute;
+
+
+
+             top: 0;
+
+
+
+             left: 0;
+
+
+
+             width: 100%;
+
+
+
+             height: 100%;
+
+
+
+             overflow: hidden;
+
+
+
+         }
+
+
+
+
+
+
+
+         .star {
+
+
+
+             position: absolute;
+
+
+
+             width: 2px;
+
+
+
+             height: 2px;
+
+
+
+             background: white;
+
+
+
+             border-radius: 50%;
+
+
+
+             animation: twinkle 3s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .star:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+
+
+
+         .star:nth-child(2) { top: 80%; left: 80%; animation-delay: 1s; }
+
+
+
+         .star:nth-child(3) { top: 40%; left: 70%; animation-delay: 2s; }
+
+
+
+         .star:nth-child(4) { top: 60%; left: 30%; animation-delay: 0.5s; }
+
+
+
+         .star:nth-child(5) { top: 10%; left: 60%; animation-delay: 1.5s; }
+
+
+
+         .star:nth-child(6) { top: 90%; left: 40%; animation-delay: 2.5s; }
+
+
+
+         .star:nth-child(7) { top: 30%; left: 10%; animation-delay: 0.8s; }
+
+
+
+         .star:nth-child(8) { top: 70%; left: 90%; animation-delay: 1.8s; }
+
+
+
+         .star:nth-child(9) { top: 50%; left: 50%; animation-delay: 1.2s; }
+
+
+
+         .star:nth-child(10) { top: 15%; left: 85%; animation-delay: 2.2s; }
+
+
+
+
+
+
+
+         @keyframes twinkle {
+
+
+
+             0%, 100% { opacity: 0.3; transform: scale(1); }
+
+
+
+             50% { opacity: 1; transform: scale(1.5); }
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Main Loading Content */
+
+
+
+         .loading-content {
+
+
+
+             text-align: center;
+
+
+
+             z-index: 2;
+
+
+
+             position: relative;
+
+
+
+         }
+
+
+
+
+
+
+
+         /* LEO Logo Animation */
+
+
+
+         .leo-logo {
+
+
+
+             position: relative;
+
+
+
+             margin-bottom: 60px;
+
+
+
+         }
+
+
+
+
+
+
+
+         .logo-orbit {
+
+
+
+             position: relative;
+
+
+
+             width: 120px;
+
+
+
+             height: 120px;
+
+
+
+             margin: 0 auto 30px;
+
+
+
+             border: 2px solid rgba(0, 204, 255, 0.3);
+
+
+
+             border-radius: 50%;
+
+
+
+             animation: rotate 8s linear infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .satellite {
+
+
+
+             position: absolute;
+
+
+
+             width: 8px;
+
+
+
+             height: 8px;
+
+
+
+             background: #00ccff;
+
+
+
+             border-radius: 50%;
+
+
+
+             box-shadow: 0 0 10px #00ccff;
+
+
+
+         }
+
+
+
+
+
+
+
+         .satellite:nth-child(1) {
+
+
+
+             top: -4px;
+
+
+
+             left: 50%;
+
+
+
+             transform: translateX(-50%);
+
+
+
+             animation: orbit1 3s linear infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .satellite-2 {
+
+
+
+             animation: orbit2 4s linear infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .satellite-3 {
+
+
+
+             animation: orbit3 5s linear infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes rotate {
+
+
+
+             from { transform: rotate(0deg); }
+
+
+
+             to { transform: rotate(360deg); }
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes orbit1 {
+
+
+
+             from { transform: translateX(-50%) rotate(0deg) translateY(-60px) rotate(0deg); }
+
+
+
+             to { transform: translateX(-50%) rotate(360deg) translateY(-60px) rotate(-360deg); }
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes orbit2 {
+
+
+
+             from { transform: translateX(-50%) rotate(120deg) translateY(-60px) rotate(-120deg); }
+
+
+
+             to { transform: translateX(-50%) rotate(480deg) translateY(-60px) rotate(-480deg); }
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes orbit3 {
+
+
+
+             from { transform: translateX(-50%) rotate(240deg) translateY(-60px) rotate(-240deg); }
+
+
+
+             to { transform: translateX(-50%) rotate(600deg) translateY(-60px) rotate(-600deg); }
+
+
+
+         }
+
+
+
+
+
+
+
+         .logo-text {
+
+
+
+             font-size: 4rem;
+
+
+
+             font-weight: bold;
+
+
+
+             color: #00ccff;
+
+
+
+             text-shadow: 0 0 20px #00ccff;
+
+
+
+             margin-bottom: 10px;
+
+
+
+             letter-spacing: 8px;
+
+
+
+         }
+
+
+
+
+
+
+
+         .letter {
+
+
+
+             display: inline-block;
+
+
+
+             animation: letterGlow 2s ease-in-out infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .letter:nth-child(1) { animation-delay: 0s; }
+
+
+
+         .letter:nth-child(2) { animation-delay: 0.3s; }
+
+
+
+         .letter:nth-child(3) { animation-delay: 0.6s; }
+
+
+
+
+
+
+
+         @keyframes letterGlow {
+
+
+
+             0%, 100% { 
+
+
+
+                 transform: scale(1);
+
+
+
+                 text-shadow: 0 0 20px #00ccff;
+
+
+
+             }
+
+
+
+             50% { 
+
+
+
+                 transform: scale(1.1);
+
+
+
+                 text-shadow: 0 0 30px #00ccff, 0 0 40px #00ccff;
+
+
+
+             }
+
+
+
+         }
+
+
+
+
+
+
+
+         .logo-subtitle {
+
+
+
+             font-size: 1.2rem;
+
+
+
+             color: #ffffff;
+
+
+
+             opacity: 0.8;
+
+
+
+             letter-spacing: 2px;
+
+
+
+             animation: fadeInOut 3s ease-in-out infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes fadeInOut {
+
+
+
+             0%, 100% { opacity: 0.8; }
+
+
+
+             50% { opacity: 1; }
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Loading Progress */
+
+
+
+         .loading-progress {
+
+
+
+             margin-bottom: 40px;
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-container {
+
+
+
+             width: 400px;
+
+
+
+             margin: 0 auto;
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-bar-bg {
+
+
+
+             position: relative;
+
+
+
+             width: 100%;
+
+
+
+             height: 6px;
+
+
+
+             background: rgba(255, 255, 255, 0.1);
+
+
+
+             border-radius: 3px;
+
+
+
+             overflow: hidden;
+
+
+
+             margin-bottom: 20px;
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-bar-fill {
+
+
+
+             height: 100%;
+
+
+
+             background: linear-gradient(90deg, #00ccff, #00ff88);
+
+
+
+             border-radius: 3px;
+
+
+
+             width: 0%;
+
+
+
+             transition: width 0.3s ease;
+
+
+
+             position: relative;
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-bar-fill::after {
+
+
+
+             content: '';
+
+
+
+             position: absolute;
+
+
+
+             top: 0;
+
+
+
+             left: -100%;
+
+
+
+             width: 100%;
+
+
+
+             height: 100%;
+
+
+
+             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+
+
+
+             animation: progressScan 1.5s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes progressScan {
+
+
+
+             0% { left: -100%; }
+
+
+
+             100% { left: 100%; }
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-glow {
+
+
+
+             position: absolute;
+
+
+
+             top: -2px;
+
+
+
+             left: 0;
+
+
+
+             width: 100%;
+
+
+
+             height: 10px;
+
+
+
+             background: linear-gradient(90deg, transparent, #00ccff, transparent);
+
+
+
+             opacity: 0.5;
+
+
+
+             filter: blur(4px);
+
+
+
+             animation: glowPulse 2s ease-in-out infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes glowPulse {
+
+
+
+             0%, 100% { opacity: 0.3; }
+
+
+
+             50% { opacity: 0.7; }
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-text {
+
+
+
+             display: flex;
+
+
+
+             justify-content: space-between;
+
+
+
+             align-items: center;
+
+
+
+             color: #ffffff;
+
+
+
+             font-size: 0.9rem;
+
+
+
+         }
+
+
+
+
+
+
+
+         #progress-percentage {
+
+
+
+             font-weight: bold;
+
+
+
+             color: #00ccff;
+
+
+
+             font-size: 1.1rem;
+
+
+
+         }
+
+
+
+
+
+
+
+         #loading-status {
+
+
+
+             opacity: 0.8;
+
+
+
+             animation: statusBlink 1.5s ease-in-out infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes statusBlink {
+
+
+
+             0%, 100% { opacity: 0.8; }
+
+
+
+             50% { opacity: 1; }
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Loading Messages */
+
+
+
+         .loading-messages {
+
+
+
+             margin-top: 30px;
+
+
+
+         }
+
+
+
+
+
+
+
+         .message {
+
+
+
+             display: flex;
+
+
+
+             align-items: center;
+
+
+
+             justify-content: center;
+
+
+
+             color: #ffffff;
+
+
+
+             font-size: 1rem;
+
+
+
+             opacity: 0;
+
+
+
+             transform: translateY(20px);
+
+
+
+             transition: all 0.5s ease;
+
+
+
+         }
+
+
+
+
+
+
+
+         .message.active {
+
+
+
+             opacity: 1;
+
+
+
+             transform: translateY(0);
+
+
+
+         }
+
+
+
+
+
+
+
+         .message-icon {
+
+
+
+             margin-right: 10px;
+
+
+
+             font-size: 1.2rem;
+
+
+
+             animation: iconFloat 2s ease-in-out infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes iconFloat {
+
+
+
+             0%, 100% { transform: translateY(0); }
+
+
+
+             50% { transform: translateY(-5px); }
+
+
+
+         }
+
+
+
+
+
+
+
+         .message-text {
+
+
+
+             letter-spacing: 1px;
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Particle Effects */
+
+
+
+         .particles {
+
+
+
+             position: absolute;
+
+
+
+             top: 0;
+
+
+
+             left: 0;
+
+
+
+             width: 100%;
+
+
+
+             height: 100%;
+
+
+
+             pointer-events: none;
+
+
+
+         }
+
+
+
+
+
+
+
+         .particle {
+
+
+
+             position: absolute;
+
+
+
+             width: 4px;
+
+
+
+             height: 4px;
+
+
+
+             background: #00ccff;
+
+
+
+             border-radius: 50%;
+
+
+
+             opacity: 0.6;
+
+
+
+             animation: particleFloat 6s linear infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .particle:nth-child(1) {
+
+
+
+             left: 10%;
+
+
+
+             animation-delay: 0s;
+
+
+
+             animation-duration: 8s;
+
+
+
+         }
+
+
+
+
+
+
+
+         .particle:nth-child(2) {
+
+
+
+             left: 30%;
+
+
+
+             animation-delay: 2s;
+
+
+
+             animation-duration: 6s;
+
+
+
+         }
+
+
+
+
+
+
+
+         .particle:nth-child(3) {
+
+
+
+             left: 50%;
+
+
+
+             animation-delay: 4s;
+
+
+
+             animation-duration: 7s;
+
+
+
+         }
+
+
+
+
+
+
+
+         .particle:nth-child(4) {
+
+
+
+             left: 70%;
+
+
+
+             animation-delay: 1s;
+
+
+
+             animation-duration: 9s;
+
+
+
+         }
+
+
+
+
+
+
+
+         .particle:nth-child(5) {
+
+
+
+             left: 90%;
+
+
+
+             animation-delay: 3s;
+
+
+
+             animation-duration: 5s;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes particleFloat {
+
+
+
+             0% {
+
+
+
+                 transform: translateY(100vh) scale(0);
+
+
+
+                 opacity: 0;
+
+
+
+             }
+
+
+
+             10% {
+
+
+
+                 opacity: 0.6;
+
+
+
+                 transform: scale(1);
+
+
+
+             }
+
+
+
+             90% {
+
+
+
+                 opacity: 0.6;
+
+
+
+             }
+
+
+
+             100% {
+
+
+
+                 transform: translateY(-100px) scale(0);
+
+
+
+                 opacity: 0;
+
+
+
+             }
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Responsive Design */
+
+
+
+         @media (max-width: 768px) {
+
+
+
+             .logo-text {
+
+
+
+                 font-size: 3rem;
+
+
+
+                 letter-spacing: 4px;
+
+
+
+             }
+
+
+
+             
+
+
+
+             .progress-container {
+
+
+
+                 width: 300px;
+
+
+
+             }
+
+
+
+             
+
+
+
+             .logo-orbit {
+
+
+
+                 width: 100px;
+
+
+
+                 height: 100px;
+
+
+
+             }
+
+
+
+         }
+
+
+
+
+
+
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+
+            color: #ffffff;
+
+            overflow: hidden;
+
+            height: 100vh;
+
+            position: relative;
+
+        }
+
+
+
+        /* Static Background Elements */
+
+        .interactive-background {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            z-index: -1;
+
+            overflow: hidden;
+
+            background: radial-gradient(ellipse at center, #0a0a1a 0%, #050510 100%);
+
+        }
+
+
+
+        /* Animated Background Gradient */
+
+        .bg-gradient {
+
+            position: absolute;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: radial-gradient(circle at 20% 30%, rgba(0, 100, 255, 0.1) 0%, transparent 40%),
+
+                        radial-gradient(circle at 70% 60%, rgba(150, 0, 255, 0.1) 0%, transparent 40%),
+
+                        radial-gradient(circle at 40% 80%, rgba(0, 200, 200, 0.1) 0%, transparent 40%);
+
+            animation: gradientShift 20s ease-in-out infinite alternate;
+
+            z-index: 1;
+
+        }
+
+
+
+        @keyframes gradientShift {
+
+            0% { transform: scale(1) rotate(0deg); }
+
+            100% { transform: scale(1.2) rotate(15deg); }
+
+        }
+
+
+
+        /* Star Types */
+
+        .star {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            transition: all 0.5s ease-out;
+
+            pointer-events: none;
+
+        }
+
+
+
+        .star.dim {
+
+            background: rgba(255, 255, 255, 0.6);
+
+            box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+
+        }
+
+
+
+        .star.medium {
+
+            background: rgba(255, 255, 255, 0.8);
+
+            box-shadow: 0 0 5px rgba(255, 255, 255, 1);
+
+        }
+
+
+
+        .star.bright {
+
+            background: white;
+
+            box-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 20px rgba(0, 255, 255, 0.5);
+
+        }
+
+
+
+        /* Mouse-following Elements removed at user request */
+
+
+
+        /* Particle System */
+
+        .particle {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            opacity: 0.7;
+
+        }
+
+
+
+        /* Colored Particles */
+
+        .particle.blue {
+
+            background: rgba(0, 150, 255, 0.8);
+
+            box-shadow: 0 0 8px rgba(0, 150, 255, 0.8);
+
+        }
+
+
+
+        .particle.purple {
+
+            background: rgba(150, 0, 255, 0.8);
+
+            box-shadow: 0 0 8px rgba(150, 0, 255, 0.8);
+
+        }
+
+
+
+        .particle.cyan {
+
+            background: rgba(0, 255, 255, 0.8);
+
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+
+        }
+
+
+
+        /* Parallax Layers with Nebulae */
+
+        .parallax-layer {
+
+            position: absolute;
+
+            width: 150%;
+
+            height: 150%;
+
+            top: -25%;
+
+            left: -25%;
+
+            background-size: cover;
+
+            background-repeat: no-repeat;
+
+            transition: transform 0.2s ease-out;
+
+            opacity: 0.3;
+
+        }
+
+
+
+        .parallax-layer.layer1 {
+
+            background-image: radial-gradient(circle at 40% 40%, rgba(0, 100, 255, 0.05) 0%, transparent 50%);
+
+            transform: scale(1.2);
+
+        }
+
+
+
+        .parallax-layer.layer2 {
+
+            background-image: radial-gradient(circle at 60% 60%, rgba(150, 0, 255, 0.05) 0%, transparent 50%);
+
+            transform: scale(1.5);
+
+        }
+
+
+
+        .parallax-layer.layer3 {
+
+            background-image: radial-gradient(circle at 20% 80%, rgba(0, 200, 200, 0.05) 0%, transparent 50%);
+
+            transform: scale(1.7);
+
+        }
+
+
+
+        /* Star Animations */
+
+        @keyframes twinkle-fast {
+
+            0%, 100% { opacity: 0.3; transform: scale(0.9); }
+
+            50% { opacity: 1; transform: scale(1.1); }
+
+        }
+
+
+
+        @keyframes twinkle-medium {
+
+            0%, 100% { opacity: 0.5; transform: scale(0.95); }
+
+            50% { opacity: 1; transform: scale(1.05); }
+
+        }
+
+
+
+        @keyframes twinkle-slow {
+
+            0%, 100% { opacity: 0.7; transform: scale(0.98); }
+
+            50% { opacity: 1; transform: scale(1.02); }
+
+        }
+
+
+
+        /* Click Effect */
+
+        .click-effect {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(0, 255, 255, 0.5) 40%, rgba(150, 0, 255, 0.2) 70%, transparent 100%);
+
+            pointer-events: none;
+
+            transform: translate(-50%, -50%);
+
+            animation: click-expand 1s ease-out forwards;
+
+            z-index: 10;
+
+        }
+
+
+
+        @keyframes click-expand {
+
+            0% { width: 0; height: 0; opacity: 1; }
+
+            100% { width: 300px; height: 300px; opacity: 0; }
+
+        }
+
+
+
+        /* Shooting Star */
+
+        .shooting-star {
+
+            position: absolute;
+
+            height: 2px;
+
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8));
+
+            pointer-events: none;
+
+            animation: shooting 2s ease-in-out forwards;
+
+            z-index: 20;
+
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+
+        }
+
+
+
+        @keyframes shooting {
+
+            0% {
+
+                width: 0;
+
+                opacity: 0;
+
+                transform: rotate(var(--angle)) translateX(-100px);
+
+            }
+
+            10% {
+
+                width: 200px;
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                width: 0;
+
+                opacity: 0;
+
+                transform: rotate(var(--angle)) translateX(300px);
+
+            }
+
+        }
+
+
+
+        /* Orbiting Elements */
+
+        .orbit {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+
+            pointer-events: none;
+
+            animation: orbit-rotate infinite linear;
+
+        }
+
+
+
+        @keyframes orbit-rotate {
+
+            0% { transform: rotate(0deg); }
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+
+
+
+
+
+
+        .slideshow-container {
+
+
+
+            position: relative;
+
+
+
+            width: 100%;
+
+
+
+            height: 100vh;
+
+
+
+            overflow: hidden;
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide {
+
+
+
+            position: absolute;
+
+
+
+            top: 0;
+
+
+
+            left: 0;
+
+
+
+            width: 100%;
+
+
+
+            height: 100vh;
+
+
+
+            display: flex;
+
+
+
+            flex-direction: column;
+
+
+
+            justify-content: center;
+
+
+
+            align-items: center;
+
+
+
+            text-align: center;
+
+
+
+            padding: 2rem 1rem 2rem 1rem;
+
+
+
+            opacity: 0;
+
+
+
+            transform: translateX(100px);
+
+
+
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+
+
+            z-index: 1;
+
+
+
+            box-sizing: border-box;
+
+
+
+            overflow-y: auto;
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide.active {
+
+            opacity: 1;
+
+            transform: translateX(0);
+
+            z-index: 10;
+
+        }
+
+
+
+        /* Scalable slide styles for content-heavy slides */
+
+        .scalable-slide {
+
+            overflow-y: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-start;
+
+            align-items: center;
+
+            padding: 2rem 1rem;
+
+        }
+
+
+
+        .scalable-slide .slide-content {
+
+            max-width: 100%;
+
+            width: 100%;
+
+            max-height: calc(100vh - 4rem);
+
+            overflow-y: auto;
+
+            padding: 1rem;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        .scalable-slide h1 {
+
+            font-size: 1.8rem;
+
+            margin-bottom: 1rem;
+
+        }
+
+
+
+        .scalable-slide h2 {
+
+            font-size: 1.3rem;
+
+        }
+
+
+
+        .scalable-slide p, .scalable-slide li {
+
+            font-size: 0.95rem;
+
+            line-height: 1.4;
+
+            max-width: 95%;
+
+            margin-left: auto;
+
+            margin-right: auto;
+
+        }
+
+
+
+        .scalable-slide ul {
+
+            padding-left: 1.5rem;
+
+        }
+
+
+
+        /* Terms container specific styles */
+
+        .terms-container {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            padding-bottom: 8rem; /* Ensure content ends above navigation elements */
+
+        }
+
+
+
+        .term-section {
+
+            margin-bottom: 1.5rem;
+
+            padding: 0.5rem;
+
+        }
+
+
+
+        .scroll-instruction {
+
+            color: #00ff88;
+
+            font-size: 1.1rem;
+
+            text-align: center;
+
+            margin: 1rem 0 1.5rem 0;
+
+            padding: 0.8rem;
+
+            background: rgba(0, 255, 136, 0.1);
+
+            border: 1px solid rgba(0, 255, 136, 0.3);
+
+            border-radius: 10px;
+
+        }
+
+
+
+
+
+
+
+        .slide.prev {
+
+
+
+            transform: translateX(-100px);
+
+
+
+            opacity: 0;
+
+
+
+        }
+
+
+
+
+
+
+
+        /* Ensure proper spacing for content-heavy slides */
+
+
+
+        .slide > *:first-child {
+
+
+
+            margin-top: 0;
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide h1 {
+
+
+
+            font-size: 2.2rem;
+
+
+
+            font-weight: 700;
+
+
+
+            margin-bottom: 0.6rem;
+
+
+
+            background: linear-gradient(45deg, #00ff88, #00ccff, #ff00ff);
+
+
+
+            background-size: 300% 300%;
+
+
+
+            -webkit-background-clip: text;
+
+
+
+            -webkit-text-fill-color: transparent;
+
+
+
+            background-clip: text;
+
+
+
+            animation: gradientShift 4s ease-in-out infinite;
+
+
+
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide h2 {
+
+
+
+            font-size: 1.6rem;
+
+
+
+            font-weight: 600;
+
+
+
+            margin-bottom: 0.5rem;
+
+
+
+            color: #00ccff;
+
+
+
+            text-shadow: 0 0 20px rgba(0, 204, 255, 0.4);
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide h3 {
+
+
+
+            font-size: 1.4rem;
+
+
+
+            font-weight: 500;
+
+
+
+            margin-bottom: 0.6rem;
+
+
+
+            color: #cbd5e1;
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide p, .slide li {
+
+
+
+            font-size: 1rem;
+
+
+
+            line-height: 1.3;
+
+
+
+            margin-bottom: 0.5rem;
+
+
+
+            color: #94a3b8;
+
+
+
+            max-width: 800px;
+
+
+
+        }
+
+
+
+
+
+
+
+        .instructions-text {
+
+
+
+            font-size: 1.1rem !important;
+
+
+
+            color: #64748b !important;
+
+
+
+            font-style: italic;
+
+
+
+            margin: 3rem auto 2rem auto !important;
+
+
+
+            padding: 1.5rem 2rem !important;
+
+
+
+            text-align: center !important;
+
+
+
+            max-width: 600px !important;
+
+
+
+            background: rgba(100, 116, 139, 0.05) !important;
+
+
+
+            border: 1px solid rgba(100, 116, 139, 0.15) !important;
+
+
+
+            border-radius: 12px !important;
+
+
+
+            opacity: 0.9;
+
+
+
+            line-height: 1.6 !important;
+
+
+
+            letter-spacing: 0.5px !important;
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide ul {
+
+
+
+            text-align: left;
+
+
+
+            max-width: 800px;
+
+
+
+        }
+
+
+
+
+
+
+
+        .slide li {
+
+
+
+            margin-bottom: 0.8rem;
+
+
+
+            position: relative;
+
+
+
+            padding-left: 1.5rem;
+
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .feature-grid {
+
+
+
+            display: grid;
+
+
+
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+
+
+            gap: 0.6rem;
+
+
+
+            margin: 0.6rem 0;
+
+
+
+            max-width: 1000px;
+
+
+
+        }
+
+
+
+
+
+
+
+        .feature-card {
+
+
+
+            background: rgba(255, 255, 255, 0.05);
+
+
+
+            border: 1px solid rgba(0, 255, 136, 0.2);
+
+
+
+            border-radius: 15px;
+
+
+
+            padding: 0.7rem;
+
+
+
+            text-align: center;
+
+
+
+            transition: all 0.3s ease;
+
+
+
+        }
+
+
+
+
+
+
+
+        .feature-card:hover {
+
+
+
+            transform: translateY(-5px);
+
+
+
+            border-color: rgba(0, 255, 136, 0.5);
+
+
+
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.1);
+
+
+
+        }
+
+
+
+
+
+
+
+        .tech-implementation-grid {
+
+
+
+            display: grid;
+
+
+
+            grid-template-columns: 1fr 1fr 1fr;
+
+
+
+            gap: 0.8rem;
+
+
+
+            margin: 0.6rem 0;
+
+
+
+            max-width: 1200px;
+
+
+
+        }
+
+
+
+
+
+
+
+        .tech-implementation-grid .mission-control {
+
+
+
+            margin: 0;
+
+
+
+            flex: 1;
+
+
+
+        }
+
+
+
+
+
+
+
+        .component-icon {
+
+
+
+            font-size: 2.2rem;
+
+
+
+            margin-bottom: 0.6rem;
+
+
+
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+
+
+
+            -webkit-background-clip: text;
+
+
+
+            -webkit-text-fill-color: transparent;
+
+
+
+            background-clip: text;
+
+
+
+        }
+
+
+
+
+
+
+
+        .mission-control {
+
+
+
+            background: rgba(0, 255, 136, 0.1);
+
+
+
+            border: 2px solid rgba(0, 255, 136, 0.3);
+
+
+
+            border-radius: 15px;
+
+
+
+            padding: 0.6rem;
+
+
+
+            margin: 0.6rem 0;
+
+
+
+            max-width: 600px;
+
+
+
+        }
+
+
+
+
+
+
+
+        .business-chart {
+
+
+
+            display: flex;
+
+
+
+            justify-content: space-around;
+
+
+
+            align-items: center;
+
+
+
+            margin: 0.6rem 0;
+
+
+
+            flex-wrap: wrap;
+
+
+
+            gap: 0.6rem;
+
+
+
+        }
+
+
+
+
+
+
+
+        .chart-item {
+
+
+
+            text-align: center;
+
+
+
+            padding: 1rem;
+
+
+
+            background: rgba(255, 255, 255, 0.05);
+
+
+
+            border-radius: 10px;
+
+
+
+            min-width: 150px;
+
+
+
+        }
+
+
+
+
+
+
+
+        .chart-value {
+
+
+
+            font-size: 1.6rem;
+
+
+
+            font-weight: 700;
+
+
+
+            color: #00ff88;
+
+
+
+            margin-bottom: 0.2rem;
+
+
+
+        }
+
+
+
+
+
+
+
+        .navigation {
+
+
+
+            position: fixed;
+
+
+
+            bottom: 2rem;
+
+
+
+            left: 50%;
+
+
+
+            transform: translateX(-50%);
+
+
+
+            display: flex;
+
+
+
+            gap: 1rem;
+
+
+
+            z-index: 100;
+
+
+
+        }
+
+
+
+
+
+
+
+        .nav-btn {
+
+
+
+            background: rgba(0, 255, 136, 0.2);
+
+
+
+            border: 1px solid rgba(0, 255, 136, 0.5);
+
+
+
+            color: #ffffff;
+
+
+
+            padding: 0.8rem 1.5rem;
+
+
+
+            border-radius: 25px;
+
+
+
+            cursor: pointer;
+
+
+
+            transition: all 0.3s ease;
+
+
+
+            font-family: 'Inter', sans-serif;
+
+
+
+        }
+
+
+
+
+
+
+
+        .nav-btn:hover {
+
+
+
+            background: rgba(0, 255, 136, 0.4);
+
+
+
+            transform: translateY(-2px);
+
+
+
+        }
+
+
+
+
+
+
+
+        .progress-dots {
+
+
+
+            position: fixed;
+
+
+
+            bottom: 6rem;
+
+
+
+            left: 50%;
+
+
+
+            transform: translateX(-50%);
+
+
+
+            display: flex;
+
+
+
+            gap: 0.5rem;
+
+
+
+            z-index: 100;
+
+
+
+        }
+
+
+
+
+
+
+
+        .dot {
+
+
+
+            width: 12px;
+
+
+
+            height: 12px;
+
+
+
+            border-radius: 50%;
+
+
+
+            background: rgba(255, 255, 255, 0.3);
+
+
+
+            cursor: pointer;
+
+
+
+            transition: all 0.3s ease;
+
+
+
+        }
+
+
+
+
+
+
+
+        .dot.active {
+
+
+
+            background: #00ff88;
+
+
+
+            transform: scale(1.2);
+
+
+
+        }
+
+
+
+
+
+
+
+        .keyboard-hint {
+
+
+
+            position: fixed;
+
+
+
+            top: 2rem;
+
+
+
+            right: 2rem;
+
+
+
+            background: rgba(0, 0, 0, 0.7);
+
+
+
+            padding: 1rem;
+
+
+
+            border-radius: 10px;
+
+
+
+            font-size: 0.9rem;
+
+
+
+            z-index: 100;
+
+
+
+        }
+
+
+
+
+
+
+
+        @keyframes gradientShift {
+
+
+
+            0%, 100% { background-position: 0% 50%; }
+
+
+
+            50% { background-position: 100% 50%; }
+
+
+
+        }
+
+
+
+
+
+
+
+        @media (max-width: 768px) {
+
+
+
+            .slide h1 { font-size: 2.5rem; }
+
+
+
+            .slide h2 { font-size: 2rem; }
+
+
+
+            .slide h3 { font-size: 1.5rem; }
+
+
+
+            .slide p, .slide li { font-size: 1rem; }
+
+
+
+            .feature-grid { grid-template-columns: 1fr; }
+
+
+
+            .business-chart { flex-direction: column; }
+
+
+
+        }
+
+
+
+    </style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+    <!-- Loading Screen -->
+
+
+
+    <div id="loading-screen" class="loading-screen">
+
+
+
+        <div class="loading-container">
+
+
+
+            <!-- Animated Background -->
+
+
+
+            <div class="stars-background">
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+                <div class="star"></div>
+
+
+
+            </div>
+
+
+
+            
+
+
+
+            <!-- Main Loading Content -->
+
+
+
+            <div class="loading-content">
+
+
+
+                <!-- LEO Logo Animation -->
+
+
+
+                <div class="leo-logo">
+
+
+
+                    <div class="logo-orbit">
+
+
+
+                        <div class="satellite"></div>
+
+
+
+                        <div class="satellite satellite-2"></div>
+
+
+
+                        <div class="satellite satellite-3"></div>
+
+
+
+                    </div>
+
+
+
+                    <div class="logo-text">
+
+                        <span class="letter">L</span>
+
+                        <span class="letter">E</span>
+
+                        <span class="letter">O</span>
+
+                    </div>
+
+                    <div class="logo-subtitle">Space Ecosystem</div>
+
+
+
+                </div>
+
+
+
+                
+
+
+
+                <!-- Loading Progress -->
+
+
+
+                <div class="loading-progress">
+
+
+
+                    <div class="progress-container">
+
+
+
+                        <div class="progress-bar-bg">
+
+
+
+                            <div class="progress-bar-fill" id="progress-fill"></div>
+
+
+
+                            <div class="progress-glow"></div>
+
+
+
+                        </div>
+
+
+
+                        <div class="progress-text">
+
+
+
+                            <span id="progress-percentage">0%</span>
+
+
+
+                            <span id="loading-status">Initializing Systems...</span>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                
+
+
+
+                <!-- Loading Messages -->
+
+
+
+                <div class="loading-messages">
+
+
+
+                    <div class="message active" id="loading-message">
+
+
+
+                        <span class="message-icon"></span>
+
+
+
+                        <span class="message-text">Connecting to LEO Network...</span>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            
+
+
+
+            <!-- Particle Effects -->
+
+
+
+            <div class="particles">
+
+
+
+                <div class="particle"></div>
+
+
+
+                <div class="particle"></div>
+
+
+
+                <div class="particle"></div>
+
+
+
+                <div class="particle"></div>
+
+
+
+                <div class="particle"></div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- Enhanced Interactive Background Elements -->
+
+    <div class="interactive-background" id="interactive-bg">
+
+        <!-- Animated Background Gradient -->
+
+        <div class="bg-gradient"></div>
+
+        
+
+        <!-- Parallax Layers with Nebulae -->
+
+        <div class="parallax-layer layer1" data-depth="0.05"></div>
+
+        <div class="parallax-layer layer2" data-depth="0.1"></div>
+
+        <div class="parallax-layer layer3" data-depth="0.2"></div>
+
+        
+
+        <!-- Orbits -->
+
+        <div class="orbit" style="width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-duration: 120s;"></div>
+
+        <div class="orbit" style="width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-duration: 180s;"></div>
+
+        <div class="orbit" style="width: 900px; height: 900px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-duration: 240s;"></div>
+
+        
+
+
+
+        
+
+        <!-- Stars, Particles and other effects will be generated by JavaScript -->
+
+    </div>
+
+    
+
+    <script>
+
+        // Static Background JavaScript
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const bgContainer = document.getElementById('interactive-bg');
+
+            
+
+            // Configuration
+
+            const config = {
+
+                stars: {
+
+                    dim: 300,    // Number of dim stars
+
+                    medium: 80,  // Number of medium stars
+
+                    bright: 20   // Number of bright stars
+
+                }
+
+            };
+
+            
+
+            // Initialize scene
+
+            initializeScene();
+
+            
+
+            // Initialize the background scene
+
+            function initializeScene() {
+
+                // Create stars of different types
+
+                createStars('dim', config.stars.dim);
+
+                createStars('medium', config.stars.medium);
+
+                createStars('bright', config.stars.bright);
+
+            }
+
+            
+
+            // Create stars of specified type
+
+            function createStars(type, count) {
+
+                for (let i = 0; i < count; i++) {
+
+                    const star = document.createElement('div');
+
+                    star.classList.add('star', type);
+
+                    
+
+                    // Determine star properties based on type
+
+                    let size;
+
+                    switch(type) {
+
+                        case 'dim':
+
+                            size = Math.random() * 1.5 + 0.5;
+
+                            break;
+
+                        case 'medium':
+
+                            size = Math.random() * 2 + 1;
+
+                            break;
+
+                        case 'bright':
+
+                            size = Math.random() * 3 + 2;
+
+                            break;
+
+                    }
+
+                    
+
+                    // Random properties
+
+                    const posX = Math.random() * 100;
+
+                    const posY = Math.random() * 100;
+
+                    
+
+                    // Apply styles
+
+                    star.style.width = size + 'px';
+
+                    star.style.height = size + 'px';
+
+                    star.style.left = posX + 'vw';
+
+                    star.style.top = posY + 'vh';
+
+                    
+
+                    bgContainer.appendChild(star);
+
+                }
+
+            }
+
+            
+
+            // Update elements when window is resized
+
+            function updateElementsOnResize() {
+
+                // Adjust stars positioned with vh/vw
+
+                const stars = document.querySelectorAll('.star');
+
+                stars.forEach(star => {
+
+                    const posX = parseFloat(star.style.left.replace('vw', '')) / 100 * window.innerWidth;
+
+                    const posY = parseFloat(star.style.top.replace('vh', '')) / 100 * window.innerHeight;
+
+                    star.style.left = posX + 'px';
+
+                    star.style.top = posY + 'px';
+
+                });
+
+            }
+
+            
+
+            // Resize handling
+
+            window.addEventListener('resize', function() {
+
+                updateElementsOnResize();
+
+            });
+
+        });
+
+    </script>
+
+
+
+    <div class="slideshow-container">
+
+
+
+        <!-- Slide 1: Welcome -->
+
+
+
+        <div class="slide active">
+
+
+
+            <h1>LEO Hub</h1>
+
+
+
+            <h2>Advanced Space Operations Through Integrated Infrastructure</h2>
+
+
+
+            <p>LEO Hub delivers complete space infrastructure solutions for sustainable space commerce. Our integrated ecosystem enhances Low Earth Orbit operations with cutting-edge technology, really good safety measures, and streamlined operational efficiency.</p>
+
+
+
+            <p class="instructions-text">Use ← → arrow keys to navigate • Press F for fullscreen • Scroll down wherever necessary to view entire slide content</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 2: Three Pillars Overview -->
+
+
+
+        <div class="slide scalable-slide">
+
+
+
+            <h1>Three Integrated Platform Components</h1>
+
+
+
+            <h2>An integrated ecosystem where every part works together to maximize value and ensure safe space operations:</h2>
+
+
+
+            <div class="feature-grid">
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>OOSSH</h3>
+
+
+
+                    <p>Orbital Operations Support & Safety Hub - All mission's guardian angel in space</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>ODRS</h3>
+
+
+
+                    <p>Orbital Debris Removal System - Reducing debris in space, minimizing hazards</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>SDIRP</h3>
+
+
+
+                    <p>Space Debris Insurance & Risk Platform - Extremely Feasible and Intelligent protection for the space economy</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 3: OOSSH Part 1 -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>OOSSH: Orbital Operations Support & Safety Hub</h1>
+
+
+
+            <h2>Comprehensive Space Operations Management Platform</h2>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Core Capabilities for Enhanced Space Operations</h3>
+
+
+
+                <ul>
+
+
+
+                    <li>Advanced AI-powered satellite health monitoring with predictive diagnostics</li>
+
+
+
+                    <li>Proactive maintenance systems that prevent failures before they occur</li>
+
+
+
+                    <li>Instantaneous emergency response protocols with automated intervention</li>
+
+
+
+                    <li>Intelligent orbital traffic management preventing collisions and optimizing routes</li>
+
+
+
+                    <li>Mission planning optimization that maximizes success while minimizing costs</li>
+
+
+
+                    <li>Round-the-clock operational support with human expertise and AI precision</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 4: OOSSH Part 2 -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>OOSSH: Economic Benefits</h1>
+
+
+
+            <h2>Enhanced Reliability and Improved Cost Efficiency</h2>
+
+
+
+            <div class="business-chart">
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">99.9%</div>
+
+
+
+                    <p>Mission Success Rate</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">70%</div>
+
+
+
+                    <p>Insurance Cost Reduction</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">24/7</div>
+
+
+
+                    <p>Global Coverage</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">$50B</div>
+
+
+
+                    <p>Industry Savings Potential</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <p>Our revolutionary AI-driven platform monitors and transforms space assets into intelligent, self-optimizing systems that deliver reliability while slashing operational costs across the entire space economy.</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 5: ODRS Part 1 -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>ODRS: Reducing Space Junk in Orbit</h1>
+
+
+
+            <h2>Orbital Debris Removal System - Reducing Debris in Space, Minimizing Hazards</h2>
+
+
+
+            <div class="feature-grid">
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Precision Debris Capture</h3>
+
+
+
+                    <p>Advanced robotic systems with AI-guided capture mechanisms for large debris objects</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Laser Ablation Technology</h3>
+
+
+
+                    <p>Precision laser systems for micro-debris elimination and orbital adjustment</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon">🧲</div>
+
+
+
+                    <h3>Electromagnetic Sweeping</h3>
+
+
+
+                    <p>Innovative magnetic collection systems for metallic debris recovery and processing</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>In-Orbit Resource Factory</h3>
+
+
+
+                    <p>Revolutionary on-orbit processing that transforms space waste into valuable construction materials</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 6: ODRS Part 2 -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>ODRS: Orbital Debris Removal System</h1>
+
+
+
+            <h2>Protecting the $1.8 Trillion LEO Economy Through Debris Management</h2>
+
+
+
+            <div class="business-chart">
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">$1.8T</div>
+
+
+
+                    <p>Protected Economic Value</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">34,000+</div>
+
+
+
+                    <p>Debris Objects Targeted</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">95%</div>
+
+
+
+                    <p>Collision Risk Elimination</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">500+</div>
+
+
+
+                    <p>Annual Debris Processing</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <p>ODRS removes and transforms space debris, the greatest threat to space commerce, into the foundation for sustainable space development, creating a circular economy that turns today's problems into tomorrow's building blocks.</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 7: SDIRP Part 1 -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>SDIRP: Space Debris Insurance & Risk Platform</h1>
+
+
+
+            <h2>Advanced Risk Assessment and Insurance Solutions</h2>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Comprehensive Risk Intelligence Framework</h3>
+
+
+
+                <ul>
+
+
+
+                    <li>AI-powered real-time collision probability calculations with microsecond precision</li>
+
+
+
+                    <li>Dynamic insurance premium optimization based on live orbital conditions</li>
+
+
+
+                    <li>Comprehensive multi-dimensional risk modeling using machine learning algorithms</li>
+
+
+
+                    <li>Advanced satellite vulnerability assessments with predictive failure analysis</li>
+
+
+
+                    <li>Customized mission-specific coverage plans tailored to unique operational profiles</li>
+
+
+
+                    <li>Instant automated claims processing with blockchain-verified transactions</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 8: SDIRP Part 2 -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>SDIRP: Advanced Insurance Solutions</h1>
+
+
+
+            <h2>Managing Risk Through Intelligent Protection Systems</h2>
+
+
+
+            <div class="feature-grid">
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Predictive Analytics</h3>
+
+
+
+                    <p>Advanced AI algorithms that forecast space risks with high accuracy, providing strategic risk management insights</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Adaptive Smart Pricing</h3>
+
+
+
+                    <p>Intelligent premium optimization that responds to orbital conditions in real-time, ensuring fair and competitive coverage</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Total Mission Assurance</h3>
+
+
+
+                    <p>End-to-end protection covering every phase from launch to deorbit, with customized coverage for unique mission profiles</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Lightning-Fast Claims</h3>
+
+
+
+                    <p>Blockchain-powered instant processing with automated verification, delivering payouts when you need them most</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 9: Synergy Effect -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>The Synergy Revolution: Where 1+1+1 = ∞</h1>
+
+
+
+            <h2>The Unbreakable Trinity of Space Commerce Excellence</h2>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Exponential Value Creation Through Integration</h3>
+
+
+
+                <ul>
+
+
+
+                    <li><strong>OOSSH + ODRS:</strong> Predictive intelligence meets active debris transformation—preventing problems before they exist</li>
+
+
+
+                    <li><strong>ODRS + SDIRP:</strong> Physical protection amplified by intelligent risk management—turning threats into opportunities</li>
+
+
+
+                    <li><strong>SDIRP + OOSSH:</strong> Real-time data fusion creates the most accurate risk models in space history</li>
+
+
+
+                    <li><strong>The Trinity Effect:</strong> A self-reinforcing ecosystem that becomes more powerful with every mission</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+            <p>Like a three-legged stool that becomes stronger under pressure, our unified platform creates exponential value where each component amplifies the others, delivering unprecedented stability and effectiveness that redefines what's possible in space operations.</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 10: Commercial Impact -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Commercial Revolution: Redefining Space Economics</h1>
+
+
+
+            <h2>Transforming the Impossible Into the Inevitable</h2>
+
+
+
+            <div class="business-chart">
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">63%</div>
+
+
+
+                    <p>Operational Cost Elimination</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">90%</div>
+
+
+
+                    <p>Mission Success Guarantee</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">$1.8T</div>
+
+
+
+                    <p>Protected Market Value</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">130%</div>
+
+
+
+                    <p>Guaranteed ROI</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <p>Our platform improves space operations through enhanced efficiency and reliability. The integrated system delivers measurable value by addressing current space challenges with proven cost efficiency and mission assurance capabilities.</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 11: Ready for Launch -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Market Readiness: LEO Space Infrastructure</h1>
+
+
+
+            <h2>Addressing Growing Commercial Space Opportunities</h2>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Market Convergence Factors</h3>
+
+
+
+                <ul>
+
+
+
+                    <li>LEO economy projected to reach $1.8 trillion by 2035—a significant emerging market</li>
+
+
+
+                    <li>100,000+ satellites creating large orbital constellations requiring comprehensive management</li>
+
+
+
+                    <li>Infrastructure gap requiring comprehensive space safety solutions—our focus area</li>
+
+
+
+                    <li>First-mover advantage in integrated space services</li>
+
+
+
+                    <li>Scalable platform designed for global deployment</li>
+
+
+
+                    <li>Strategic partnerships positioning us within the space commerce ecosystem</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+            <p>This represents a significant business opportunity in the growing space economy. Our LEO Space Ecosystem is designed to address key operational challenges as humanity expands space operations.
+
+            </p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 12: Market Overview -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Market Analysis: LEO Space Economy Growth</h1>
+
+
+
+            <h2>Understanding the Expanding Space Industry</h2>
+
+
+
+            <div class="business-chart">
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">$1.8T</div>
+
+
+
+                    <p>LEO Market Projection by 2035</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">45%</div>
+
+                    <p>Projected Annual Growth</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">100K+</div>
+
+
+
+                    <p>Satellite Constellation Growth</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">$55B</div>
+
+
+
+                    <p>Insurance Market Opportunity</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <p>The LEO space economy is transforming from a niche market into humanity's next trillion-dollar frontier, driven by an unprecedented convergence of satellite mega-constellations, commercial space ventures, and the urgent demand for revolutionary space safety solutions that only we can provide.</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 13: Revenue Forecasts -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Revenue Explosion: From Startup to Space Titan</h1>
+
+
+
+            <h2>Exponential Growth Trajectory to Market Domination</h2>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Unstoppable 5-Year Revenue Acceleration</h3>
+
+
+
+                <ul>
+
+
+
+                    <li>Year 1: $50M (OOSSH market penetration, foundational contracts secured)</li>
+
+
+
+                    <li>Year 2: $100M (ODRS revolutionary deployment, service portfolio expansion)</li>
+
+
+
+                    <li>Year 3: $200M (SDIRP integration complete, unified platform dominance)</li>
+
+
+
+                    <li>Year 4: $400M (Global market conquest, enterprise ecosystem capture)</li>
+
+
+
+                    <li>Year 5: $800M (Undisputed market leadership, premium service monopoly)</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+            <div class="feature-grid">
+
+
+
+                <div class="feature-card">
+
+
+
+                    <h3>OOSSH Revenue Engine</h3>
+
+
+
+                    <p>$600M annual recurring revenue powerhouse by Year 5</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <h3>ODRS Revenue Stream</h3>
+
+
+
+                    <p>$500M from transformative debris removal contracts</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <h3>SDIRP Revenue Generator</h3>
+
+
+
+                    <p>$400M from revolutionary insurance premiums and services</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 14: Cost Savings Analysis -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Cost Revolution: Transforming Space Economics</h1>
+
+
+
+            <h2>Delivering Unprecedented Value Through Intelligent Optimization</h2>
+
+
+
+            <div class="business-chart">
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">70%</div>
+
+
+
+                    <p>Insurance Cost Elimination</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">63%</div>
+
+
+
+                    <p>Operational Cost Transformation</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">95%</div>
+
+
+
+                    <p>Mission Success Guarantee</p>
+
+
+
+                </div>
+
+
+
+                <div class="chart-item">
+
+
+
+                    <div class="chart-value">$25M</div>
+
+
+
+                    <p>Annual Industry Transformation</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Unmatched Customer Value Creation</h3>
+
+
+
+                <ul>
+
+
+
+                    <li>Revolutionary insurance premium reductions through AI-powered predictive risk intelligence</li>
+
+
+
+                    <li>Dramatic operational cost elimination via autonomous monitoring and management systems</li>
+
+
+
+                    <li>Mission failure prevention through proactive debris transformation and orbital optimization</li>
+
+
+
+                    <li>Instant claim processing with blockchain-verified automated payouts</li>
+
+
+
+                    <li>Total mission assurance with real-time risk assessment and dynamic protection</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 15: Investment Requirements -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Strategic Investment Opportunity: Building the Space Economy</h1>
+
+
+
+            <h2>Transforming $1B Investment Into Trillion-Dollar Market Leadership</h2>
+
+
+
+            <div class="feature-grid">
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Series A: $50M</h3>
+
+
+
+                    <p>OOSSH revolutionary development and market penetration launch</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Series B: $150M</h3>
+
+
+
+                    <p>ODRS breakthrough technology and orbital constellation deployment</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Series C: $300M</h3>
+
+
+
+                    <p>SDIRP platform integration and aggressive global market expansion</p>
+
+
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+
+
+                    <div class="component-icon"></div>
+
+
+
+                    <h3>Growth: $500M</h3>
+
+
+
+                    <p>Undisputed market dominance and next-generation R&D supremacy</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <div class="mission-control">
+
+
+
+                <h3>Accelerated Growth Timeline</h3>
+
+
+
+                <ul>
+
+
+
+                    <li>Months 0-12: Series A capital deployment for OOSSH market disruption</li>
+
+
+
+                    <li>Months 12-24: Series B funding for ODRS revolutionary deployment</li>
+
+
+
+                    <li>Months 24-36: Series C investment for SDIRP integration and global conquest</li>
+
+
+
+                    <li>Months 36-60: Growth capital for market leadership and technological supremacy</li>
+
+
+
+                </ul>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 16: Technical Implementation -->
+
+
+
+        <div class="slide">
+
+
+
+            <h1>Technical Mastery: Engineering the Future of Space</h1>
+
+
+
+            <h2>Revolutionary Implementation Roadmap to Market Dominance</h2>
+
+
+
+            <div class="tech-implementation-grid">
+
+
+
+                <div class="mission-control">
+
+
+
+                    <h3>Phase 1: Foundation Revolution (Months 1-12)</h3>
+
+
+
+                    <ul>
+
+
+
+                        <li>OOSSH breakthrough platform development with cutting-edge architecture</li>
+
+
+
+                        <li>Next-generation AI/ML algorithms for unprecedented predictive analytics</li>
+
+
+
+                        <li>Global ground station network establishment for seamless connectivity</li>
+
+
+
+                        <li>Strategic customer pilot programs demonstrating transformative value</li>
+
+
+
+                    </ul>
+
+
+
+                </div>
+
+
+
+                <div class="mission-control">
+
+
+
+                    <h3>Phase 2: Orbital Transformation (Months 13-24)</h3>
+
+
+
+                    <ul>
+
+
+
+                        <li>ODRS revolutionary satellite constellation deployment and activation</li>
+
+
+
+                        <li>Advanced debris capture and transformation technology implementation</li>
+
+
+
+                        <li>Seamless integration with existing space infrastructure ecosystems</li>
+
+
+
+                        <li>Commercial service launch with immediate market impact</li>
+
+
+
+                    </ul>
+
+
+
+                </div>
+
+
+
+                <div class="mission-control">
+
+
+
+                    <h3>Phase 3: Ecosystem Dominance (Months 25-36)</h3>
+
+
+
+                    <ul>
+
+
+
+                        <li>SDIRP intelligent platform development and revolutionary market launch</li>
+
+
+
+                        <li>Complete ecosystem integration with comprehensive testing and validation</li>
+
+
+
+                        <li>Global regulatory compliance and international market penetration</li>
+
+
+
+                        <li>Enterprise customer acquisition and strategic partnership expansion</li>
+
+
+
+                    </ul>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 17: Risk Assessment -->
+
+
+
+        <div class="slide">
+
+            <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Risk Management</h1>
+
+            <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Comprehensive Risk Intelligence</h2>
+
+
+
+            <div class="feature-grid" style="gap: 0.8rem; margin-bottom: 1.5rem;">
+
+                <div class="feature-card" style="padding: 1rem;">
+
+                    <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
+
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Technical Excellence</h3>
+
+                    <p style="font-size: 0.9rem; line-height: 1.3;">Battle-tested technologies with rigorous validation and 99.99% reliability</p>
+
+                </div>
+
+
+
+                <div class="feature-card" style="padding: 1rem;">
+
+                    <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
+
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Regulatory Leadership</h3>
+
+                    <p style="font-size: 0.9rem; line-height: 1.3;">Proactive partnerships and comprehensive compliance architecture</p>
+
+                </div>
+
+
+
+                <div class="feature-card" style="padding: 1rem;">
+
+                    <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
+
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Market Strategy</h3>
+
+                    <p style="font-size: 0.9rem; line-height: 1.3;">Revenue diversification and strategic industry alliances</p>
+
+                </div>
+
+
+
+                <div class="feature-card" style="padding: 1rem;">
+
+                    <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
+
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Competitive Advantage</h3>
+
+                    <p style="font-size: 0.9rem; line-height: 1.3;">First-mover advantage with integrated ecosystem</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="mission-control" style="padding: 1rem; margin-bottom: 2rem;">
+
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Risk Protection Framework</h3>
+
+                <ul style="font-size: 0.9rem; line-height: 1.4; margin: 0; padding-left: 1.5rem;">
+
+                    <li style="margin-bottom: 0.5rem;">Comprehensive insurance coverage for all operations</li>
+
+                    <li style="margin-bottom: 0.5rem;">Strategic partnerships with Fortune 500 operators</li>
+
+                    <li style="margin-bottom: 0.5rem;">Diversified technology portfolio across market segments</li>
+
+                    <li style="margin-bottom: 0.5rem;">Experienced leadership team with proven track record</li>
+
+                    <li style="margin-bottom: 0.5rem;">Real-time monitoring with AI-driven response systems</li>
+
+                </ul>
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Slide 18: Mission Control Panel Introduction -->
+
+
+
+        <div class="slide scalable-slide">
+
+            <div class="slide-content">
+
+                <h1>Everything About The Mission Control Panel!</h1>
+
+                <h2>Real-Time Space Operations Command Center</h2>
+
+                
+
+                <div class="terms-container">
+
+                    <div class="scroll-instruction">Scroll to view everything about the Mission Control Panel DEMO!</div>
+
+                    
+
+                    <div class="term-section">
+
+                        <h3>Mission Control Panel DEMO - AI-Powered Data Integration</h3>
+
+                        <p>
+
+                            This is a comprehensive DEMO of our highly advanced Mission Control Panel that showcases how we collect, process, and display space operations data 24/7. Our system continuously gathers massive amounts of raw data from satellites, debris tracking sensors, orbital mechanics calculations, and mission telemetry streams operating around the clock in Low Earth Orbit.
+
+                        </p>
+
+                        <p>
+
+                            The true power of our Mission Control Panel lies in its sophisticated AI and advanced algorithms that process this continuous stream of raw data. Our artificial intelligence systems analyze thousands of data points every second, filtering noise, identifying patterns, predicting potential issues, and refining complex orbital mechanics into clear, actionable information. This AI-driven data processing transforms overwhelming technical data into intuitive visual displays that operators can easily understand and act upon.
+
+                        </p>
+
+                        <p>
+
+                            Our well-developed panel integrates all collected data from OOSSH (On-Orbit Satellite Servicing Hub), ODRS (Orbital Debris Removal System), and SDIRP (Space Debris Impact Risk Prediction) systems. The AI algorithms continuously measure satellite health parameters, debris collision probabilities, orbital decay rates, and mission progress indicators. This refined data is then presented through user-friendly interfaces that make complex space operations monitoring as simple as reading a dashboard.
+
+                        </p>
+
+                        <p>
+
+                            The DEMO you're about to witness demonstrates how our AI processes real-time telemetry, converts raw sensor data into meaningful insights, and displays mission progress in an easy-to-understand format. You'll see how 24/7 data collection is transformed by advanced algorithms into clear visual representations that enable operators to monitor multiple space operations simultaneously and make informed decisions instantly.
+
+                        </p>
+
+                        
+
+                        <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: rgba(0, 255, 136, 0.1); border-radius: 15px; border: 2px solid rgba(0, 255, 136, 0.3);">
+
+                            <h4 style="color: #00ff88; margin-bottom: 1rem; font-size: 1.3rem;">Ready for the AI-Powered DEMO?</h4>
+
+                            <p style="font-size: 1.2rem; margin-bottom: 1rem; color: #ffffff;">
+
+                                This DEMO showcases our well-developed Mission Control Panel that integrates all 24/7 data collection and uses AI and advanced algorithms to process raw data into refined, easy-to-understand displays. Move to the next slide to see how AI transforms complex space data into clear mission progress indicators!
+
+                            </p>
+
+                            <p style="color: #00ff88; font-weight: bold; font-size: 1.1rem;">
+
+                                
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Slide 19: Mission Control Panel Demo -->
+
+
+
+
+
+
+
+        <!-- Slide 19: Mission Control Panel Demo -->
+
+
+
+        <div class="slide">
+
+
+
+            <div class="slide-content">
+
+
+
+                <h1>Mission Control Panel</h1>
+
+
+
+                <div class="mission-control-container">
+
+
+
+                    <!-- Service Tabs -->
+
+
+
+                    <div class="service-tabs">
+
+
+
+                        <button class="tab-btn active" data-service="odrs">ODRS</button>
+
+
+
+                        <button class="tab-btn" data-service="oossh">OOSSH</button>
+
+
+
+                        <button class="tab-btn" data-service="sdirp">SDIRP</button>
+
+
+
+                        <button class="tab-btn" data-service="health">HEALTH</button>
+
+
+
+                    </div>
+
+
+
+                    
+
+
+
+                    <!-- ODRS Panel -->
+
+
+
+                    <div id="odrs-panel" class="service-panel active">
+
+
+
+                        <h3>Orbital Debris Recycling Service</h3>
+
+
+
+                        <div class="metrics-grid">
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Debris Recycled
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="debris-recycled">2.4 tons</div>
+
+
+
+                                <div class="metric-change">+0.3 tons/hr ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 78%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x4A2F...8B91</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Materials Recovered
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="materials-recovered">1,847 kg</div>
+
+
+
+                                <div class="metric-change">Processing... →</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 65%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x7C1E...3D42</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Revenue Generated
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="revenue-generated">$2.1M</div>
+
+
+
+                                <div class="metric-change">+$150K/hr ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 84%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x9F5A...7E83</div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="alert-notification">
+
+
+
+                            <strong>ALERT:</strong> Mission 7 approaching debris field - Auto-navigation engaged
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    
+
+
+
+                    <!-- OOSSH Panel -->
+
+
+
+                    <div id="oossh-panel" class="service-panel">
+
+
+
+                        <h3>On-Orbit Servicing Hub</h3>
+
+
+
+                        <div class="metrics-grid">
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Fuel Level
+
+
+
+                                    <span class="status-indicator warning"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="fuel-level">85%</div>
+
+
+
+                                <div class="metric-change">Optimal Level →</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 85%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x1A9F...5C27</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Satellites Serviced
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="satellites-serviced">12</div>
+
+
+
+                                <div class="metric-change">Ready for Service ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 60%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x8E4B...2D91</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Cost Savings
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="cost-savings">$45M</div>
+
+
+
+                                <div class="metric-change">Calculating... ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 75%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x3F7A...8E15</div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="alert-notification">
+
+
+
+                            <strong>INFO:</strong> Next servicing mission scheduled for 14:32 UTC
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    
+
+
+
+                    <!-- SDIRP Panel -->
+
+
+
+                    <div id="sdirp-panel" class="service-panel">
+
+
+
+                        <h3>Space Debris Insurance & Risk Platform</h3>
+
+
+
+                        <div class="metrics-grid">
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Collision Risk
+
+
+
+                                    <span class="status-indicator warning"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="collision-risk">Medium (45%)</div>
+
+
+
+                                <div class="metric-change">Monitoring 24/7 →</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 45%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x5D8A...9F42</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Insurance Premium
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="insurance-premium">$2.5M</div>
+
+
+
+                                <div class="metric-change">Dynamic Pricing →</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 60%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x7E1C...3B85</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Tracked Objects
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="tracked-objects">1,247</div>
+
+
+
+                                <div class="metric-change">Real-time Tracking ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 78%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x2A4F...6C19</div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="alert-notification">
+
+
+
+                            <strong>WARNING:</strong> Medium collision risk detected - Enhanced monitoring active
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    
+
+
+
+                    <!-- Health Panel -->
+
+
+
+                    <div id="health-panel" class="service-panel">
+
+
+
+                        <h3>System Health Monitoring</h3>
+
+
+
+                        <div class="metrics-grid">
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Power Grid
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="power-grid">95%</div>
+
+
+
+                                <div class="metric-change">Optimal ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 95%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x8F3A...2E67</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Communication
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="communication">98%</div>
+
+
+
+                                <div class="metric-change">Excellent ↗</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 98%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x4B7C...9A14</div>
+
+
+
+                            </div>
+
+
+
+                            <div class="metric-card">
+
+
+
+                                <div class="metric-label">
+
+
+
+                                    <span class="live-indicator"></span>Navigation
+
+
+
+                                    <span class="status-indicator online"></span>
+
+
+
+                                </div>
+
+
+
+                                <div class="metric-value" id="navigation">92%</div>
+
+
+
+                                <div class="metric-change">Good →</div>
+
+
+
+                                <div class="progress-bar">
+
+
+
+                                    <div class="progress-fill" style="width: 92%"></div>
+
+
+
+                                </div>
+
+
+
+                                <div class="data-stream">STREAM: 0x6D9E...5F83</div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="alert-notification">
+
+
+
+                            <strong>INFO:</strong> All systems operating within normal parameters
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Slide 20: Conclusion -->
+
+    <div class="slide">
+
+        <h1>LEO Hub</h1>
+
+        <h2>Space Infrastructure Platform</h2>
+
+        
+
+        <div class="feature-grid" style="margin: 1rem 0; gap: 0.8rem;">
+
+            <div class="feature-card" style="padding: 1rem;">
+
+                <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
+
+                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Market Focus</h3>
+
+                <p style="font-size: 0.9rem; line-height: 1.4;">Serving the growing $500B space economy with our three integrated platforms</p>
+
+            </div>
+
+            <div class="feature-card" style="padding: 1rem;">
+
+                <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
+
+                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Investment Path</h3>
+
+                <p style="font-size: 0.9rem; line-height: 1.4;">Clear pathway to market leadership with strong return potential</p>
+
+            </div>
+
+            <div class="feature-card" style="padding: 1rem;">
+
+                <div class="component-icon" style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
+
+                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Long-term Vision</h3>
+
+                <p style="font-size: 0.9rem; line-height: 1.4;">Supporting sustainable space operations for decades to come</p>
+
+            </div>
+
+        </div>
+
+        
+
+        <div class="mission-control" style="margin: 1.5rem 0;">
+
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Platform Benefits</h3>
+
+            <ul style="font-size: 0.95rem; line-height: 1.5;">
+
+                <li><strong>OOSSH:</strong> Extends satellite life by 500%, cuts costs by 80%</li>
+
+                <li><strong>ODRS:</strong> Turns debris into resources, $2M+ annual revenue</li>
+
+                <li><strong>SDIRP:</strong> Reduces insurance costs by 90% with smart analytics</li>
+
+                <li><strong>Combined:</strong> Complete space economy solution</li>
+
+            </ul>
+
+        </div>
+
+        
+
+        <p style="text-align: center; font-size: 1.2rem; color: #00ff88; margin-top: 1.5rem; margin-bottom: 3rem; font-weight: bold;">
+
+            "Practical solutions for tomorrow's space challenges"
+
+        </p>
+
+    </div>
+
+
+
+
+
+
+
+    <!-- Slide 23: Terms and Conditions -->
+
+    <div class="slide scalable-slide">
+
+        <div class="slide-content">
+
+            <h1>Terms and Conditions</h1>
+
+            <p class="scroll-instruction"><em>Please scroll down to view the complete terms and conditions</em></p>
+
+            
+
+            <div class="terms-container">
+
+                
+
+                <div class="term-section">
+
+                    <h2>1. Scope of Services</h2>
+
+                    <p>LEO Hub provides:</p>
+
+                    <ul>
+
+                        <li><strong>On-Orbit Servicing</strong>: Refueling, repair, and upgrades.</li>
+
+                        <li><strong>Debris Removal & Recycling</strong>: Capture and conversion into usable resources.</li>
+
+                        <li><strong>Risk & Insurance Support</strong>: Predictive analytics and insurance facilitation.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>2. Client Obligations</h2>
+
+                    <p>Clients shall:</p>
+
+                    <ul>
+
+                        <li>Provide accurate registry and insurance information (Registration Convention, 1976).</li>
+
+                        <li>Abide by international space treaties and orbital safety regulations.</li>
+
+                        <li>Promptly report anomalies, failures, or claims.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>3. Liability and Risk Allocation</h2>
+
+                    <ul>
+
+                        <li>Space operations carry inherent risks; LEO Hub shall exercise due regard (OST, Art. IX) but cannot guarantee absolute safety.</li>
+
+                        <li>Liability limited to direct damages caused by negligence, consistent with the Liability Convention, 1972.</li>
+
+                        <li>Insurance is the primary compensation mechanism.</li>
+
+                        <li>Indirect damages (e.g., lost revenue, launch delays) are excluded.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>4. Service Interruptions</h2>
+
+                    <p>Operations may be delayed by:</p>
+
+                    <ul>
+
+                        <li>Collision risks.</li>
+
+                        <li>Space weather.</li>
+
+                        <li>Force Majeure events.</li>
+
+                    </ul>
+
+                    <p>LEO Hub shall not be held liable for delays arising from such conditions.</p>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>5. Dispute Resolution</h2>
+
+                    <ul>
+
+                        <li>First via direct negotiation.</li>
+
+                        <li>If unresolved, arbitration under the Permanent Court of Arbitration Optional Rules for Space Disputes (2011).</li>
+
+                        <li>If state-level obligations arise, disputes may escalate to diplomatic consultation (OST, 1967).</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>6. Governing Law</h2>
+
+                    <p>This Agreement is governed by:</p>
+
+                    <ul>
+
+                        <li>The Outer Space Treaty, 1967, and subsequent UN treaties.</li>
+
+                        <li>UN Space Debris Mitigation Guidelines, 2007, and LTS Guidelines, 2019.</li>
+
+                        <li>Applicable commercial arbitration rules and relevant national laws, unless in conflict with international obligations.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>7. Termination</h2>
+
+                    <ul>
+
+                        <li>Either party may terminate with 90 days' notice.</li>
+
+                        <li>Immediate termination for fraudulent claims, unlawful use, or treaty violations.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>8. Amendments</h2>
+
+                    <p>LEO Hub may amend this Agreement to reflect regulatory or operational changes. Updates will be communicated, and continued use constitutes acceptance.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Slide 21: Privacy Policy -->
+
+    <div class="slide scalable-slide">
+
+        <div class="slide-content">
+
+            <h1>Privacy Policy</h1>
+
+            <p class="scroll-instruction"><em>Please scroll down to view the complete privacy policy</em></p>
+
+            
+
+            <div class="terms-container">
+
+                
+
+                <div class="term-section">
+
+                    <h2>Definitions</h2>
+
+                    <p>For the purposes of this Policy and Agreement:</p>
+
+                    <ul>
+
+                        <li><strong>"Insurer"</strong> refers to the designated provider of insurance services for orbital operations.</li>
+
+                        <li><strong>"Policyholder"</strong> refers to the satellite owner or authorized operator purchasing insurance coverage.</li>
+
+                        <li><strong>"Satellite"</strong> refers to the insured spacecraft, including payloads, subsystems, and attached modules, located in orbit.</li>
+
+                        <li><strong>"Service Station"</strong> refers to all three components of the LEO Hub.</li>
+
+                        <li><strong>"Covered Event"</strong> refers to any event explicitly included under the insurance policy, including collisions with debris, in-orbit subsystem failure, and damage occurring during authorized servicing.</li>
+
+                        <li><strong>"Policy Period"</strong> refers to the duration of the insurance coverage as specified in the contract.</li>
+
+                        <li><strong>"Client"</strong> refers to the Policyholder or other contracting party engaging LEO Hub's services.</li>
+
+                        <li><strong>"Mission Data"</strong> refers to all orbital, servicing, and telemetry data collected during operations.</li>
+
+                        <li><strong>"Regulatory Authorities"</strong> refers to international and national space governance entities, including but not limited to the United Nations Office for Outer Space Affairs (UNOOSA), the International Telecommunication Union (ITU), and relevant national space agencies.</li>
+
+                        <li><strong>"Force Majeure"</strong> refers to events beyond reasonable control, such as orbital debris hazards, solar storms, acts of war, or regulatory restrictions.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>1. Information We Collect</h2>
+
+                    <ul>
+
+                        <li><strong>Insurance Information:</strong> Coverage terms, claims history, and risk assessments.</li>
+
+                        <li><strong>Satellite Data:</strong> Registry details (per Registration Convention, 1976), technical specifications, and mission lifespan.</li>
+
+                        <li><strong>Service Logs:</strong> Docking, repair, refueling, recycling, and debris removal operations.</li>
+
+                        <li><strong>Orbital Information:</strong> Positions, trajectories, and collision-risk predictions (per UN COPUOS Debris Mitigation Guidelines, 2007).</li>
+
+                        <li><strong>Client Information:</strong> Contact details, billing records, and organizational affiliation.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>2. Purpose of Use</h2>
+
+                    <p>Data is used for:</p>
+
+                    <ul>
+
+                        <li>Validating insurance coverage and processing claims.</li>
+
+                        <li>Ensuring mission safety and avoiding harmful interference (Outer Space Treaty, 1967, Art. IX).</li>
+
+                        <li>Fulfilling obligations under the Liability Convention, 1972.</li>
+
+                        <li>Supporting long-term orbital sustainability in line with UN General Assembly Resolution 62/101.</li>
+
+                        <li>Generating predictive insights for collision prevention and cost optimization.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>3. Storage and Security</h2>
+
+                    <ul>
+
+                        <li>All data encrypted at rest and in transit.</li>
+
+                        <li>Access restricted via role-based permissions to authorized personnel.</li>
+
+                        <li>Regular audits conducted under ISO/IEC 27001 standards.</li>
+
+                        <li>Storage complies with international space law and equivalent national data protection regulations (e.g., GDPR).</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>4. Data Sharing and Disclosure</h2>
+
+                    <p>We may share limited data:</p>
+
+                    <ul>
+
+                        <li>With insurers for claims validation.</li>
+
+                        <li>With regulators (e.g., UNOOSA, ITU, COPUOS, and respective nation's governments) for compliance.</li>
+
+                        <li>With mission partners for servicing and safety operations.</li>
+
+                        <li>Where required by law, treaty obligations, or arbitration rulings.</li>
+
+                    </ul>
+
+                    <p>We do not sell or commercially exploit client data by any and all means.</p>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>5. User Rights</h2>
+
+                    <p>Clients have the right to:</p>
+
+                    <ul>
+
+                        <li>Access their stored data.</li>
+
+                        <li>Request correction of inaccuracies.</li>
+
+                        <li>Request deletion of non-mandatory data.</li>
+
+                        <li>Restrict usage beyond mission-critical needs.</li>
+
+                    </ul>
+
+                    <p>Requests may be submitted to us.</p>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>6. Liability in Case of Data Breach</h2>
+
+                    <ul>
+
+                        <li>Clients and relevant launching States will be notified promptly.</li>
+
+                        <li>Liability is limited in line with the Liability Convention, 1972.</li>
+
+                        <li>Insurance remains the primary mechanism for financial compensation.</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>7. Retention and Deletion</h2>
+
+                    <ul>
+
+                        <li>Insurance records retained for mission duration + 7 years.</li>
+
+                        <li>Service logs retained for 10 years.</li>
+
+                        <li>Orbital telemetry anonymized after 5 years, unless required by treaty.</li>
+
+                        <li>Upon expiry, data is securely deleted or anonymized.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Slide 22: Notes -->
+
+    <div class="slide scalable-slide">
+
+        <div class="slide-content">
+
+            <h1>Important Notes & Data Verification</h1>
+
+            <p class="scroll-instruction"><em>Please scroll down to view all important notes and disclaimers</em></p>
+
+            
+
+            <div class="terms-container">
+
+                
+
+                <div class="term-section">
+
+                    <h2>Data Verification & Fact-Checking</h2>
+
+                    <p>All data presented in this presentation has been thoroughly fact-checked and verified through multiple reliable sources:</p>
+
+                    <ul>
+
+                        <li><strong>Primary Sources:</strong> NASA, ESA, JAXA, SpaceX, and other leading space agencies and organizations</li>
+
+                        <li><strong>Scientific Publications:</strong> Peer-reviewed journals, academic research papers, and technical reports</li>
+
+                        <li><strong>Industry Standards:</strong> International space law, UN treaties, and established orbital mechanics principles</li>
+
+                        <li><strong>Real-Time Data:</strong> Current satellite tracking systems, debris monitoring networks, and mission telemetry</li>
+
+                        <li><strong>Expert Validation:</strong> Consultation with aerospace engineers, orbital mechanics specialists, and space industry professionals</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>Predictions & Assumptions</h2>
+
+                    <p>All predictions, projections, and assumptions presented are:</p>
+
+                    <ul>
+
+                        <li><strong>Fact-Checked:</strong> Based on established scientific principles and validated models</li>
+
+                        <li><strong>Realistic:</strong> Grounded in current technological capabilities and proven methodologies</li>
+
+                        <li><strong>Practical:</strong> Designed with real-world implementation constraints and feasibility in mind</li>
+
+                        <li><strong>Reasonable:</strong> Conservative estimates that account for technical challenges and safety margins</li>
+
+                        <li><strong>Evidence-Based:</strong> Supported by historical mission data, current industry trends, and technological advancement patterns</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>Technical Accuracy & Compliance</h2>
+
+                    <ul>
+
+                        <li><strong>Orbital Mechanics:</strong> All calculations follow established Keplerian and perturbation models</li>
+
+                        <li><strong>Safety Standards:</strong> Compliance with international space debris mitigation guidelines</li>
+
+                        <li><strong>Regulatory Framework:</strong> Adherence to UN space treaties and national space legislation</li>
+
+                        <li><strong>Industry Best Practices:</strong> Implementation of proven space mission design principles</li>
+
+                        <li><strong>Risk Assessment:</strong> Conservative approach to mission planning and operational safety</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>Source Reliability & Transparency</h2>
+
+                    <p>Our commitment to accuracy includes:</p>
+
+                    <ul>
+
+                        <li><strong>Traceable Sources:</strong> All data points can be traced back to their original, authoritative sources</li>
+
+                        <li><strong>Regular Updates:</strong> Information is continuously updated to reflect the latest developments</li>
+
+                        <li><strong>Cross-Verification:</strong> Multiple independent sources confirm critical data points</li>
+
+                        <li><strong>Expert Review:</strong> Technical content reviewed by qualified aerospace professionals</li>
+
+                        <li><strong>Transparency:</strong> Clear distinction between established facts and future projections</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>Important Disclaimers</h2>
+
+                    <ul>
+
+                        <li><strong>Technology Evolution:</strong> Space technology advances rapidly; some projections may be exceeded or modified</li>
+
+                        <li><strong>Regulatory Changes:</strong> International space law and regulations continue to evolve</li>
+
+                        <li><strong>Mission Variables:</strong> Actual mission parameters may vary based on specific requirements and constraints</li>
+
+                        <li><strong>Market Dynamics:</strong> Commercial space industry developments may affect timelines and costs</li>
+
+                        <li><strong>Continuous Improvement:</strong> Our systems and capabilities are subject to ongoing enhancement and optimization</li>
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="term-section">
+
+                    <h2>Commitment to Excellence</h2>
+
+                    <p>
+
+                        LEO Hub is committed to maintaining the highest standards of accuracy, transparency, and reliability in all our communications. 
+
+                        We continuously monitor industry developments, update our data sources, and refine our projections to ensure that our 
+
+                        stakeholders receive the most current and accurate information available. Our dedication to fact-based presentations 
+
+                        reflects our commitment to responsible space operations and sustainable orbital activities.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Thank You Slide - Final Slide -->
+
+    <div class="slide">
+
+        <h1>Thank You!</h1>
+
+        <h2>Building the Future of Space Infrastructure Together</h2>
+
+        
+
+        <div style="text-align: center; margin: 4rem 0;">
+
+            <div style="margin-bottom: 2rem;">
+
+                <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+
+                        <!-- Enhanced gradients for smooth logo look -->
+
+                        <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+
+                            <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1" />
+
+                            <stop offset="70%" style="stop-color:#00cc66;stop-opacity:0.9" />
+
+                            <stop offset="100%" style="stop-color:#00aa44;stop-opacity:0.7" />
+
+                        </radialGradient>
+
+                        
+
+                        <!-- Circular gradients for smooth ring appearance -->
+
+                        <radialGradient id="ringGrad1" cx="50%" cy="50%" r="50%">
+
+                            <stop offset="0%" style="stop-color:#00ff88;stop-opacity:0" />
+
+                            <stop offset="85%" style="stop-color:#00ff88;stop-opacity:0.8" />
+
+                            <stop offset="100%" style="stop-color:#00ff88;stop-opacity:0.4" />
+
+                        </radialGradient>
+
+                        
+
+                        <radialGradient id="ringGrad2" cx="50%" cy="50%" r="50%">
+
+                            <stop offset="0%" style="stop-color:#00ccff;stop-opacity:0" />
+
+                            <stop offset="85%" style="stop-color:#00ccff;stop-opacity:0.6" />
+
+                            <stop offset="100%" style="stop-color:#00ccff;stop-opacity:0.3" />
+
+                        </radialGradient>
+
+                        
+
+                        <radialGradient id="ringGrad3" cx="50%" cy="50%" r="50%">
+
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0" />
+
+                            <stop offset="85%" style="stop-color:#ffffff;stop-opacity:0.4" />
+
+                            <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.2" />
+
+                        </radialGradient>
+
+                        
+
+                        <!-- Glow effect filter -->
+
+                        <filter id="glow">
+
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+
+                            <feMerge> 
+
+                                <feMergeNode in="coloredBlur"/>
+
+                                <feMergeNode in="SourceGraphic"/>
+
+                            </feMerge>
+
+                        </filter>
+
+                    </defs>
+
+                    
+
+                    <!-- Central Hub with enhanced gradient and glow -->
+
+                    <circle cx="60" cy="60" r="5" fill="url(#centerGrad)" filter="url(#glow)">
+
+                        <animate attributeName="r" values="5;7;5" dur="4s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.9;1;0.9" dur="2s" repeatCount="indefinite"/>
+
+                    </circle>
+
+                    
+
+                    <!-- Smooth Continuous Orbital Rings -->
+
+                    <ellipse cx="60" cy="60" rx="26" ry="16" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.7" transform="rotate(-15 60 60)">
+
+                        <animateTransform attributeName="transform" type="rotate" values="-15 60 60;345 60 60" dur="8s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.7;0.9;0.7" dur="3s" repeatCount="indefinite"/>
+
+                    </ellipse>
+
+                    
+
+                    <ellipse cx="60" cy="60" rx="40" ry="26" fill="none" stroke="#00ccff" stroke-width="1.2" opacity="0.6" transform="rotate(10 60 60)">
+
+                        <animateTransform attributeName="transform" type="rotate" values="10 60 60;-350 60 60" dur="12s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.6;0.8;0.6" dur="4s" repeatCount="indefinite"/>
+
+                    </ellipse>
+
+                    
+
+                    <ellipse cx="60" cy="60" rx="52" ry="34" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.4" transform="rotate(-5 60 60)">
+
+                        <animateTransform attributeName="transform" type="rotate" values="-5 60 60;355 60 60" dur="16s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.4;0.6;0.4" dur="5s" repeatCount="indefinite"/>
+
+                    </ellipse>
+
+                    
+
+                    <!-- Smooth Flowing Satellite Nodes -->
+
+                    <circle cx="86" cy="60" r="2.2" fill="#00ff88" opacity="0.9" filter="url(#glow)">
+
+                        <animateTransform attributeName="transform" type="rotate" values="0 60 60;360 60 60" dur="8s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.9;1;0.9" dur="2s" repeatCount="indefinite"/>
+
+                    </circle>
+
+                    
+
+                    <circle cx="100" cy="60" r="1.6" fill="#00ccff" opacity="0.8" filter="url(#glow)">
+
+                        <animateTransform attributeName="transform" type="rotate" values="0 60 60;-360 60 60" dur="12s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+
+                    </circle>
+
+                    
+
+                    <!-- Continuous Data Flow Particles -->
+
+                    <circle cx="73" cy="60" r="0.8" fill="#00ff88" opacity="0">
+
+                        <animateTransform attributeName="transform" type="rotate" values="0 60 60;360 60 60" dur="6s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0;0.8;0" dur="3s" repeatCount="indefinite"/>
+
+                    </circle>
+
+                    
+
+                    <circle cx="47" cy="60" r="0.6" fill="#00ccff" opacity="0">
+
+                        <animateTransform attributeName="transform" type="rotate" values="180 60 60;540 60 60" dur="8s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
+
+                    </circle>
+
+                    
+
+                    <circle cx="34" cy="60" r="0.4" fill="#ffffff" opacity="0">
+
+                        <animateTransform attributeName="transform" type="rotate" values="270 60 60;630 60 60" dur="10s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0;0.4;0" dur="5s" repeatCount="indefinite"/>
+
+                    </circle>
+
+                    
+
+                    <!-- Smooth Connection Lines -->
+
+                    <line x1="60" y1="60" x2="86" y2="60" stroke="#00ff88" stroke-width="0.2" opacity="0.3">
+
+                        <animateTransform attributeName="transform" type="rotate" values="0 60 60;360 60 60" dur="8s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4s" repeatCount="indefinite"/>
+
+                    </line>
+
+                    
+
+                    <line x1="60" y1="60" x2="100" y2="60" stroke="#00ccff" stroke-width="0.15" opacity="0.2">
+
+                        <animateTransform attributeName="transform" type="rotate" values="0 60 60;-360 60 60" dur="12s" repeatCount="indefinite"/>
+
+                        <animate attributeName="opacity" values="0.1;0.4;0.1" dur="6s" repeatCount="indefinite"/>
+
+                    </line>
+
+                </svg>
+
+            </div>
+
+            <h3 style="color: #00ff88; margin-bottom: 1.5rem; font-size: 2rem;">LEO Hub</h3>
+
+            <p style="font-size: 1.3rem; margin-bottom: 2rem; color: #ffffff;">Advanced Space Operations Through Integrated Infrastructure and Artificial Intelligence</p>
+
+        </div>
+
+        
+
+        <p style="text-align: center; font-size: 1rem; color: #888; margin-top: 4rem; margin-bottom: 3rem;">
+
+            © 2024 LEO Hub. All rights reserved. | Confidential and Proprietary
+
+        </p>
+
+    </div>
+
+
+
+
+
+    <!-- Navigation -->
+
+
+
+    <div class="navigation">
+
+
+
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+
+
+
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- Progress Dots -->
+
+
+
+    <div class="progress-dots" id="progressDots"></div>
+
+
+
+
+
+
+
+    <style>
+
+
+
+        .mission-control-container {
+
+
+
+            max-width: 1000px;
+
+
+
+            margin: 1rem auto;
+
+
+
+            background: rgba(0, 0, 0, 0.3);
+
+
+
+            border-radius: 15px;
+
+
+
+            padding: 1.2rem;
+
+
+
+            border: 1px solid rgba(0, 255, 136, 0.3);
+
+
+
+        }
+
+
+
+
+
+
+
+        .service-tabs {
+
+
+
+            display: flex;
+
+
+
+            gap: 0.8rem;
+
+
+
+            margin-bottom: 1.2rem;
+
+
+
+            justify-content: center;
+
+
+
+        }
+
+
+
+
+
+
+
+        .tab-btn {
+
+
+
+            background: rgba(0, 255, 136, 0.1);
+
+
+
+            border: 1px solid rgba(0, 255, 136, 0.3);
+
+
+
+            color: #ffffff;
+
+
+
+            padding: 0.6rem 1.2rem;
+
+
+
+            border-radius: 8px;
+
+
+
+            cursor: pointer;
+
+
+
+            transition: all 0.3s ease;
+
+
+
+            font-family: 'Inter', sans-serif;
+
+
+
+            font-size: 0.9rem;
+
+
+
+        }
+
+
+
+
+
+
+
+        .tab-btn.active {
+
+
+
+            background: rgba(0, 255, 136, 0.3);
+
+
+
+            border-color: #00ff88;
+
+
+
+        }
+
+
+
+
+
+
+
+        .tab-btn:hover {
+
+
+
+            background: rgba(0, 255, 136, 0.2);
+
+
+
+        }
+
+
+
+
+
+
+
+        .service-panel {
+
+
+
+            display: none;
+
+
+
+        }
+
+
+
+
+
+
+
+        .service-panel.active {
+
+
+
+            display: block;
+
+
+
+        }
+
+
+
+
+
+
+
+        .metrics-grid {
+
+
+
+            display: grid;
+
+
+
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+
+
+            gap: 1rem;
+
+
+
+            margin-top: 1rem;
+
+
+
+        }
+
+
+
+
+
+
+
+        .metric-card {
+
+
+
+            background: rgba(255, 255, 255, 0.05);
+
+
+
+            border: 1px solid rgba(0, 204, 255, 0.2);
+
+
+
+            border-radius: 10px;
+
+
+
+            padding: 1rem;
+
+
+
+            text-align: center;
+
+
+
+            transition: all 0.3s ease;
+
+
+
+        }
+
+
+
+
+
+
+
+        .metric-card:hover {
+
+
+
+            transform: translateY(-3px);
+
+
+
+            border-color: rgba(0, 204, 255, 0.5);
+
+
+
+        }
+
+
+
+
+
+
+
+        .metric-label {
+
+
+
+            font-size: 0.9rem;
+
+
+
+            color: #94a3b8;
+
+
+
+            margin-bottom: 0.5rem;
+
+
+
+        }
+
+
+
+
+
+
+
+        .metric-value {
+
+
+
+            font-size: 1.6rem;
+
+
+
+            font-weight: 700;
+
+
+
+            color: #00ccff;
+
+
+
+            margin-bottom: 0.4rem;
+
+
+
+        }
+
+
+
+
+
+
+
+        .metric-change {
+
+
+
+             font-size: 0.8rem;
+
+
+
+             color: #00ff88;
+
+
+
+         }
+
+
+
+
+
+
+
+         /* Live Tracking Animations */
+
+
+
+         .status-indicator {
+
+
+
+             width: 8px;
+
+
+
+             height: 8px;
+
+
+
+             border-radius: 50%;
+
+
+
+             display: inline-block;
+
+
+
+             margin-left: 8px;
+
+
+
+             animation: pulse 2s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .status-indicator.online {
+
+
+
+             background: #00ff88;
+
+
+
+         }
+
+
+
+
+
+
+
+         .status-indicator.warning {
+
+
+
+             background: #ffaa00;
+
+
+
+             animation: pulse-warning 1.5s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         .status-indicator.critical {
+
+
+
+             background: #ff4444;
+
+
+
+             animation: pulse-critical 1s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes pulse {
+
+
+
+             0%, 100% { opacity: 1; transform: scale(1); }
+
+
+
+             50% { opacity: 0.6; transform: scale(1.2); }
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes pulse-warning {
+
+
+
+             0%, 100% { opacity: 1; transform: scale(1); }
+
+
+
+             50% { opacity: 0.4; transform: scale(1.3); }
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes pulse-critical {
+
+
+
+             0%, 100% { opacity: 1; transform: scale(1); }
+
+
+
+             50% { opacity: 0.3; transform: scale(1.4); }
+
+
+
+         }
+
+
+
+
+
+
+
+         .metric-value.updating {
+
+
+
+             animation: valueUpdate 0.5s ease-in-out;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes valueUpdate {
+
+
+
+             0% { transform: scale(1); color: #00ccff; }
+
+
+
+             50% { transform: scale(1.05); color: #00ff88; }
+
+
+
+             100% { transform: scale(1); color: #00ccff; }
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-bar {
+
+
+
+             width: 100%;
+
+
+
+             height: 6px;
+
+
+
+             background: rgba(255, 255, 255, 0.1);
+
+
+
+             border-radius: 3px;
+
+
+
+             margin-top: 8px;
+
+
+
+             overflow: hidden;
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-fill {
+
+
+
+             height: 100%;
+
+
+
+             background: linear-gradient(90deg, #00ccff, #00ff88);
+
+
+
+             border-radius: 3px;
+
+
+
+             transition: width 0.8s ease-in-out;
+
+
+
+             position: relative;
+
+
+
+         }
+
+
+
+
+
+
+
+         .progress-fill::after {
+
+
+
+             content: '';
+
+
+
+             position: absolute;
+
+
+
+             top: 0;
+
+
+
+             left: -100%;
+
+
+
+             width: 100%;
+
+
+
+             height: 100%;
+
+
+
+             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+
+
+
+             animation: progressScan 2s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes progressScan {
+
+
+
+             0% { left: -100%; }
+
+
+
+             100% { left: 100%; }
+
+
+
+         }
+
+
+
+
+
+
+
+         .live-indicator {
+
+
+
+             display: inline-block;
+
+
+
+             width: 6px;
+
+
+
+             height: 6px;
+
+
+
+             background: #ff4444;
+
+
+
+             border-radius: 50%;
+
+
+
+             margin-right: 6px;
+
+
+
+             animation: blink 1s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes blink {
+
+
+
+             0%, 50% { opacity: 1; }
+
+
+
+             51%, 100% { opacity: 0; }
+
+
+
+         }
+
+
+
+
+
+
+
+         .data-stream {
+
+
+
+             font-family: 'Courier New', monospace;
+
+
+
+             font-size: 0.7rem;
+
+
+
+             color: #00ff88;
+
+
+
+             opacity: 0.8;
+
+
+
+             animation: dataFlow 3s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes dataFlow {
+
+
+
+             0%, 100% { opacity: 0.8; }
+
+
+
+             50% { opacity: 1; }
+
+
+
+         }
+
+
+
+
+
+
+
+         .alert-notification {
+
+
+
+             background: rgba(255, 68, 68, 0.1);
+
+
+
+             border: 1px solid #ff4444;
+
+
+
+             border-radius: 6px;
+
+
+
+             padding: 8px;
+
+
+
+             margin-top: 10px;
+
+
+
+             animation: alertPulse 2s infinite;
+
+
+
+         }
+
+
+
+
+
+
+
+         @keyframes alertPulse {
+
+
+
+             0%, 100% { border-color: #ff4444; background: rgba(255, 68, 68, 0.1); }
+
+
+
+             50% { border-color: #ff6666; background: rgba(255, 68, 68, 0.2); }
+
+
+
+         }
+
+
+
+     </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+
+
+
+        class LEOSlideshow {
+
+
+
+            constructor() {
+
+
+
+                this.slides = document.querySelectorAll('.slide');
+
+
+
+                this.currentSlide = 0;
+
+
+
+                this.totalSlides = this.slides.length;
+
+
+
+                this.isTransitioning = false;
+
+
+
+                
+
+
+
+                this.init();
+
+
+
+            }
+
+
+
+
+
+
+
+            init() {
+
+
+
+                this.createProgressDots();
+
+
+
+                this.bindEvents();
+
+
+
+                this.updateProgressDots();
+
+
+
+            }
+
+
+
+
+
+
+
+            createProgressDots() {
+
+
+
+                const dotsContainer = document.getElementById('progressDots');
+
+
+
+                for (let i = 0; i < this.totalSlides; i++) {
+
+
+
+                    const dot = document.createElement('div');
+
+
+
+                    dot.className = 'dot';
+
+
+
+                    if (i === 0) dot.classList.add('active');
+
+
+
+                    dot.addEventListener('click', () => this.goToSlide(i));
+
+
+
+                    dotsContainer.appendChild(dot);
+
+
+
+                }
+
+
+
+            }
+
+
+
+
+
+
+
+            bindEvents() {
+
+
+
+                document.addEventListener('keydown', (e) => {
+
+
+
+                    if (e.key === 'ArrowRight' || e.key === ' ') {
+
+
+
+                        e.preventDefault();
+
+
+
+                        this.nextSlide();
+
+
+
+                    } else if (e.key === 'ArrowLeft') {
+
+
+
+                        e.preventDefault();
+
+
+
+                        this.previousSlide();
+
+
+
+                    } else if (e.key === 'f' || e.key === 'F') {
+
+
+
+                        e.preventDefault();
+
+
+
+                        this.toggleFullscreen();
+
+
+
+                    }
+
+
+
+                });
+
+
+
+            }
+
+
+
+
+
+
+
+            nextSlide() {
+
+
+
+                if (this.currentSlide < this.totalSlides - 1) {
+
+
+
+                    this.goToSlide(this.currentSlide + 1);
+
+
+
+                }
+
+
+
+            }
+
+
+
+
+
+
+
+            previousSlide() {
+
+
+
+                if (this.currentSlide > 0) {
+
+
+
+                    this.goToSlide(this.currentSlide - 1);
+
+
+
+                }
+
+
+
+            }
+
+
+
+
+
+
+
+            goToSlide(slideIndex) {
+
+
+
+                if (slideIndex === this.currentSlide || this.isTransitioning) return;
+
+
+
+                
+
+
+
+                this.isTransitioning = true;
+
+
+
+                
+
+
+
+                // Remove active class from current slide
+
+
+
+                this.slides[this.currentSlide].classList.remove('active');
+
+
+
+                
+
+
+
+                // Add appropriate classes for transition
+
+
+
+                if (slideIndex > this.currentSlide) {
+
+
+
+                    this.slides[this.currentSlide].classList.add('prev');
+
+
+
+                } else {
+
+
+
+                    this.slides[slideIndex].classList.remove('prev');
+
+
+
+                }
+
+
+
+                
+
+
+
+                // Update current slide index
+
+
+
+                this.currentSlide = slideIndex;
+
+
+
+                
+
+
+
+                // Activate new slide
+
+
+
+                setTimeout(() => {
+
+
+
+                    this.slides[this.currentSlide].classList.add('active');
+
+
+
+                    this.updateProgressDots();
+
+
+
+                    
+
+
+
+                    // Clean up transition classes
+
+
+
+                    setTimeout(() => {
+
+
+
+                        this.slides.forEach(slide => {
+
+
+
+                            if (!slide.classList.contains('active')) {
+
+
+
+                                slide.classList.remove('prev');
+
+
+
+                            }
+
+
+
+                        });
+
+
+
+                        this.isTransitioning = false;
+
+
+
+                    }, 100);
+
+
+
+                }, 50);
+
+
+
+            }
+
+
+
+
+
+
+
+            updateProgressDots() {
+
+
+
+                const dots = document.querySelectorAll('.dot');
+
+
+
+                dots.forEach((dot, index) => {
+
+
+
+                    dot.classList.toggle('active', index === this.currentSlide);
+
+
+
+                });
+
+
+
+            }
+
+
+
+
+
+
+
+            toggleFullscreen() {
+
+
+
+                if (!document.fullscreenElement) {
+
+
+
+                    document.documentElement.requestFullscreen();
+
+
+
+                } else {
+
+
+
+                    document.exitFullscreen();
+
+
+
+                }
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+
+        // Global functions for navigation buttons
+
+
+
+        let slideshow;
+
+
+
+
+
+
+
+        function nextSlide() {
+
+
+
+            slideshow.nextSlide();
+
+
+
+        }
+
+
+
+
+
+
+
+        function previousSlide() {
+
+
+
+            slideshow.previousSlide();
+
+
+
+        }
+
+
+
+
+
+
+
+        // Mission Control Panel functionality
+
+
+
+        function switchMissionControlTab(service) {
+
+
+
+            // Hide all panels
+
+
+
+            document.querySelectorAll('.service-panel').forEach(panel => {
+
+
+
+                panel.classList.remove('active');
+
+
+
+            });
+
+
+
+            
+
+
+
+            // Remove active class from all tabs
+
+
+
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+
+
+
+                tab.classList.remove('active');
+
+
+
+            });
+
+
+
+            
+
+
+
+            // Show selected panel
+
+
+
+            const selectedPanel = document.getElementById(service + '-panel');
+
+
+
+            if (selectedPanel) {
+
+
+
+                selectedPanel.classList.add('active');
+
+
+
+            }
+
+
+
+            
+
+
+
+            // Add active class to clicked tab
+
+
+
+            const selectedTab = document.querySelector(`[data-service="${service}"]`);
+
+
+
+            if (selectedTab) {
+
+
+
+                selectedTab.classList.add('active');
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+
+        // Mission Control Tab Switching
+
+
+
+        function switchMissionControlTab(tabName) {
+
+
+
+            // Hide all panels
+
+
+
+            document.querySelectorAll('.service-panel').forEach(panel => {
+
+
+
+                panel.classList.remove('active');
+
+
+
+            });
+
+
+
+            
+
+
+
+            // Remove active class from all tabs
+
+
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+
+
+
+                btn.classList.remove('active');
+
+
+
+            });
+
+
+
+            
+
+
+
+            // Show selected panel
+
+
+
+            document.getElementById(tabName + '-panel').classList.add('active');
+
+
+
+            
+
+
+
+            // Add active class to clicked tab
+
+
+
+             document.querySelector(`[onclick="switchMissionControlTab('${tabName}')"]`).classList.add('active');
+
+
+
+        }
+
+
+
+
+
+
+
+        // Live Data Simulation
+
+
+
+        let liveDataIntervals = [];
+
+
+
+        
+
+
+
+        function startLiveTracking() {
+
+
+
+            // Clear existing intervals
+
+
+
+            liveDataIntervals.forEach(interval => clearInterval(interval));
+
+
+
+            liveDataIntervals = [];
+
+
+
+            
+
+
+
+            // ODRS Panel Updates
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('debris-recycled', () => {
+
+
+
+                    const current = parseFloat(document.getElementById('debris-recycled').textContent);
+
+
+
+                    return (current + Math.random() * 0.1).toFixed(1) + ' tons';
+
+
+
+                });
+
+
+
+            }, 3000));
+
+
+
+            
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('materials-recovered', () => {
+
+
+
+                    const current = parseInt(document.getElementById('materials-recovered').textContent);
+
+
+
+                    return (current + Math.floor(Math.random() * 5)) + ' kg';
+
+
+
+                });
+
+
+
+            }, 4000));
+
+
+
+            
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('revenue-generated', () => {
+
+
+
+                    const current = parseFloat(document.getElementById('revenue-generated').textContent.replace('$', '').replace('M', ''));
+
+
+
+                    return '$' + (current + Math.random() * 0.1).toFixed(1) + 'M';
+
+
+
+                });
+
+
+
+            }, 5000));
+
+
+
+            
+
+
+
+            // OOSSH Panel Updates
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('fuel-level', () => {
+
+
+
+                    const current = parseInt(document.getElementById('fuel-level').textContent);
+
+
+
+                    const change = Math.floor(Math.random() * 3) - 1; // -1, 0, or 1
+
+
+
+                    return Math.max(75, Math.min(100, current + change)) + '%';
+
+
+
+                });
+
+
+
+            }, 6000));
+
+
+
+            
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('satellites-serviced', () => {
+
+
+
+                    const current = parseInt(document.getElementById('satellites-serviced').textContent);
+
+
+
+                    return current + Math.floor(Math.random() * 2);
+
+
+
+                });
+
+
+
+            }, 8000));
+
+
+
+            
+
+
+
+            // SDIRP Panel Updates
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('tracked-objects', () => {
+
+
+
+                    const current = parseInt(document.getElementById('tracked-objects').textContent.replace(',', ''));
+
+
+
+                    return (current + Math.floor(Math.random() * 10)).toLocaleString();
+
+
+
+                });
+
+
+
+            }, 7000));
+
+
+
+            
+
+
+
+            // HEALTH Panel Updates
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('power-grid', () => {
+
+
+
+                    const current = parseInt(document.getElementById('power-grid').textContent);
+
+
+
+                    const change = Math.floor(Math.random() * 3) - 1;
+
+
+
+                    return Math.max(90, Math.min(100, current + change)) + '%';
+
+
+
+                });
+
+
+
+            }, 5500));
+
+
+
+            
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                updateMetricValue('communication', () => {
+
+
+
+                    const current = parseInt(document.getElementById('communication').textContent);
+
+
+
+                    const change = Math.floor(Math.random() * 3) - 1;
+
+
+
+                    return Math.max(95, Math.min(100, current + change)) + '%';
+
+
+
+                });
+
+
+
+            }, 4500));
+
+
+
+            
+
+
+
+            // Update progress bars
+
+
+
+            liveDataIntervals.push(setInterval(() => {
+
+
+
+                document.querySelectorAll('.progress-fill').forEach(bar => {
+
+
+
+                    const currentWidth = parseInt(bar.style.width);
+
+
+
+                    const change = Math.floor(Math.random() * 6) - 3; // -3 to +3
+
+
+
+                    const newWidth = Math.max(10, Math.min(100, currentWidth + change));
+
+
+
+                    bar.style.width = newWidth + '%';
+
+
+
+                });
+
+
+
+            }, 3500));
+
+
+
+        }
+
+
+
+        
+
+
+
+        function updateMetricValue(elementId, valueGenerator) {
+
+
+
+            const element = document.getElementById(elementId);
+
+
+
+            if (element) {
+
+
+
+                element.classList.add('updating');
+
+
+
+                setTimeout(() => {
+
+
+
+                    element.textContent = valueGenerator();
+
+
+
+                    element.classList.remove('updating');
+
+
+
+                }, 250);
+
+
+
+            }
+
+
+
+        }
+
+
+
+        
+
+
+
+        function stopLiveTracking() {
+
+
+
+            liveDataIntervals.forEach(interval => clearInterval(interval));
+
+
+
+            liveDataIntervals = [];
+
+
+
+        }
+
+
+
+
+
+
+
+        // Loading Page Functionality
+
+
+
+         class LoadingManager {
+
+
+
+             constructor() {
+
+
+
+                 this.progress = 0;
+
+
+
+                 this.currentMessageIndex = 0;
+
+
+
+                 this.messages = [
+
+
+
+                     { icon: '', text: 'Initializing satellite network...' },
+
+
+
+                     { icon: '', text: 'Powering up orbital systems...' },
+
+
+
+                     { icon: '', text: 'Connecting to Earth stations...' },
+
+
+
+                     { icon: '', text: 'Establishing communication links...' },
+
+
+
+                     { icon: '', text: 'Scanning for space debris...' },
+
+
+
+                     { icon: '', text: 'Calibrating orbital mechanics...' },
+
+
+
+                     { icon: '', text: 'Synchronizing power grids...' },
+
+
+
+                     { icon: '', text: 'Loading mission data...' },
+
+
+
+                     { icon: '', text: 'Activating defense protocols...' },
+
+
+
+                     { icon: '', text: 'Updating satellite firmware...' },
+
+
+
+                     { icon: '', text: 'Analyzing trajectory patterns...' },
+
+
+
+                     { icon: '', text: 'Establishing global network...' },
+
+
+
+                     { icon: '', text: 'Encrypting communication channels...' },
+
+
+
+                     { icon: '', text: 'Optimizing system performance...' },
+
+
+
+                     { icon: '', text: 'Locking onto target coordinates...' },
+
+
+
+                     { icon: '', text: 'Preparing for launch sequence...' },
+
+
+
+                     { icon: '', text: 'Systems ready for operation!' }
+
+
+
+                 ];
+
+
+
+                 this.progressElement = document.getElementById('progress-fill');
+
+
+
+                 this.percentageElement = document.getElementById('progress-percentage');
+
+
+
+                 this.statusElement = document.getElementById('loading-status');
+
+
+
+                 this.messageElements = document.querySelectorAll('.message');
+
+
+
+                 this.loadingScreen = document.querySelector('.loading-screen');
+
+
+
+             }
+
+
+
+
+
+
+
+            start() {
+
+
+
+                this.updateProgress();
+
+
+
+                this.cycleMessages();
+
+
+
+                this.animateLetters();
+
+
+
+                this.createParticles();
+
+
+
+            }
+
+
+
+
+
+
+
+            updateProgress() {
+
+
+
+                 const progressInterval = setInterval(() => {
+
+
+
+                     this.progress += Math.random() * 6 + 2; // Faster increment between 2-8
+
+
+
+                     
+
+
+
+                     if (this.progress >= 100) {
+
+
+
+                         this.progress = 100;
+
+
+
+                         clearInterval(progressInterval);
+
+
+
+                         setTimeout(() => this.complete(), 800); // Shorter completion delay
+
+
+
+                     }
+
+
+
+                     
+
+
+
+                     this.progressElement.style.width = this.progress + '%';
+
+
+
+                     this.percentageElement.textContent = Math.floor(this.progress) + '%';
+
+
+
+                     
+
+
+
+                     // More detailed status text based on progress
+
+
+
+                     if (this.progress < 10) {
+
+
+
+                         this.statusElement.textContent = 'Initializing core systems...';
+
+
+
+                     } else if (this.progress < 20) {
+
+
+
+                         this.statusElement.textContent = 'Establishing connections...';
+
+
+
+                     } else if (this.progress < 30) {
+
+
+
+                         this.statusElement.textContent = 'Loading orbital data...';
+
+
+
+                     } else if (this.progress < 40) {
+
+
+
+                         this.statusElement.textContent = 'Calibrating instruments...';
+
+
+
+                     } else if (this.progress < 50) {
+
+
+
+                         this.statusElement.textContent = 'Synchronizing networks...';
+
+
+
+                     } else if (this.progress < 60) {
+
+
+
+                         this.statusElement.textContent = 'Processing mission parameters...';
+
+
+
+                     } else if (this.progress < 70) {
+
+
+
+                         this.statusElement.textContent = 'Activating security protocols...';
+
+
+
+                     } else if (this.progress < 80) {
+
+
+
+                         this.statusElement.textContent = 'Optimizing performance...';
+
+
+
+                     } else if (this.progress < 90) {
+
+
+
+                         this.statusElement.textContent = 'Finalizing preparations...';
+
+
+
+                     } else if (this.progress < 95) {
+
+
+
+                         this.statusElement.textContent = 'Running system checks...';
+
+
+
+                     } else if (this.progress < 100) {
+
+
+
+                         this.statusElement.textContent = 'Ready to launch!';
+
+
+
+                     } else {
+
+
+
+                         this.statusElement.textContent = 'Launch sequence initiated!';
+
+
+
+                     }
+
+
+
+                 }, 150 + Math.random() * 200); // Shorter random interval between 150-350ms
+
+
+
+             }
+
+
+
+
+
+
+
+            cycleMessages() {
+
+
+
+                 const showMessage = () => {
+
+
+
+                     // Hide all messages
+
+
+
+                     this.messageElements.forEach(msg => msg.classList.remove('active'));
+
+
+
+                     
+
+
+
+                     // Show current message
+
+
+
+                     if (this.messageElements[this.currentMessageIndex]) {
+
+
+
+                         this.messageElements[this.currentMessageIndex].classList.add('active');
+
+
+
+                     }
+
+
+
+                     
+
+
+
+                     this.currentMessageIndex = (this.currentMessageIndex + 1) % this.messages.length;
+
+
+
+                 };
+
+
+
+                 
+
+
+
+                 // Show first message immediately
+
+
+
+                 showMessage();
+
+
+
+                 
+
+
+
+                 // Cycle through messages to match loading speed
+
+
+
+                 setInterval(showMessage, 1200);
+
+
+
+             }
+
+
+
+
+
+
+
+            animateLetters() {
+
+
+
+                const logoText = document.querySelector('.logo-text');
+
+
+
+                if (logoText) {
+
+
+
+                    const letters = logoText.textContent.split('');
+
+
+
+                    logoText.innerHTML = letters.map(letter => 
+
+
+
+                        `<span class="letter">${letter}</span>`
+
+
+
+                    ).join('');
+
+
+
+                }
+
+
+
+            }
+
+
+
+
+
+
+
+            createParticles() {
+
+
+
+                 const particlesContainer = document.querySelector('.particles');
+
+
+
+                 if (particlesContainer) {
+
+
+
+                     // Create more particles over a longer period
+
+
+
+                     const createParticleWave = () => {
+
+
+
+                         for (let i = 0; i < 15; i++) {
+
+
+
+                             setTimeout(() => {
+
+
+
+                                 const particle = document.createElement('div');
+
+
+
+                                 particle.className = 'particle';
+
+
+
+                                 particle.style.left = Math.random() * 100 + '%';
+
+
+
+                                 particle.style.animationDelay = Math.random() * 2 + 's';
+
+
+
+                                 particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+
+
+
+                                 particlesContainer.appendChild(particle);
+
+
+
+                                 
+
+
+
+                                 // Remove particle after animation
+
+
+
+                                 setTimeout(() => {
+
+
+
+                                     if (particle.parentNode) {
+
+
+
+                                         particle.parentNode.removeChild(particle);
+
+
+
+                                     }
+
+
+
+                                 }, 8000);
+
+
+
+                             }, i * 300);
+
+
+
+                         }
+
+
+
+                     };
+
+
+
+                     
+
+
+
+                     // Create initial wave
+
+
+
+                     createParticleWave();
+
+
+
+                     
+
+
+
+                     // Create additional waves during loading
+
+
+
+                     setTimeout(createParticleWave, 8000);
+
+
+
+                     setTimeout(createParticleWave, 16000);
+
+
+
+                     setTimeout(createParticleWave, 24000);
+
+
+
+                 }
+
+
+
+             }
+
+
+
+
+
+
+
+            complete() {
+
+
+
+                // Add completion effects
+
+
+
+                this.statusElement.textContent = 'Launch successful!';
+
+
+
+                this.percentageElement.style.color = '#00ff88';
+
+
+
+                
+
+
+
+                // Hide loading screen
+
+
+
+                setTimeout(() => {
+
+
+
+                    this.loadingScreen.classList.add('hidden');
+
+
+
+                    
+
+
+
+                    // Initialize slideshow after loading is complete
+
+
+
+                    setTimeout(() => {
+
+
+
+                        this.initializeSlideshow();
+
+
+
+                    }, 1000);
+
+
+
+                }, 500);
+
+
+
+            }
+
+
+
+
+
+
+
+            initializeSlideshow() {
+
+
+
+                slideshow = new LEOSlideshow();
+
+
+
+                
+
+
+
+                // Add mission control tab click handlers
+
+
+
+                document.querySelectorAll('.tab-btn').forEach(tab => {
+
+
+
+                    tab.addEventListener('click', (e) => {
+
+
+
+                        const service = e.target.dataset.service;
+
+
+
+                        switchMissionControlTab(service);
+
+
+
+                    });
+
+
+
+                });
+
+
+
+                
+
+
+
+                // Start live data tracking
+
+
+
+                startLiveTracking();
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+
+        // Initialize loading and slideshow when page loads
+
+
+
+        window.addEventListener('load', () => {
+
+
+
+            const loadingManager = new LoadingManager();
+
+
+
+            loadingManager.start();
+
+
+
+        });
+
+
+
+    </script>
+
+
+
+</body>
+
+
+
+</html>
